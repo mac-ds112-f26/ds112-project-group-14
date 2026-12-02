@@ -6,7 +6,7 @@ title: "Member 1 KW"
 
 Our project's research question is: How do popular cat and dog names in Seattle compare with U.S. baby names?
 
-For my individual exploratory data analysis, I focus on the Seattle Pets dataset. I examine data quality, species distribution, and popular naming patterns among cats and dogs. This analysis will provide a foundation for our subsequent comparison with U.S. baby names.
+For my individual exploratory data analysis, I focus on the Seattle Pets dataset. I examine data quality, species distribution, and popular naming patterns among cats and dogs. This analysis will provide a foundation for our subsequent comparison with U.S. baby names. 
 
 ## Load Packages and Data
 
