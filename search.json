@@ -12,34 +12,199 @@
   {
     "objectID": "eda/eda-member1.html",
     "href": "eda/eda-member1.html",
-    "title": "Member 1 First Name & Last Name Initial",
+    "title": "Member 1 KW",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Introduction\nOur project’s research question is: How do popular cat and dog names in Seattle compare with U.S. baby names?\nFor my individual exploratory data analysis, I focus on the Seattle Pets dataset. I examine data quality, species distribution, and popular naming patterns among cats and dogs. This analysis will provide a foundation for our subsequent comparison with U.S. baby names.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 KW</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#load-packages-and-data",
+    "href": "eda/eda-member1.html#load-packages-and-data",
+    "title": "Member 1 KW",
+    "section": "Load Packages and Data",
+    "text": "Load Packages and Data\n\nCodelibrary(tidyverse)\n\npets &lt;- read_csv(\n  \"https://www.openintro.org/data/csv/seattlepets.csv\"\n)",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 KW</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#data-overview",
+    "href": "eda/eda-member1.html#data-overview",
+    "title": "Member 1 KW",
+    "section": "Data Overview",
+    "text": "Data Overview\nFirst, I examine the structure of the dataset to understand its size, variables, and data types.\n\nCodeglimpse(pets)\n\nRows: 52,519\nColumns: 7\n$ license_issue_date &lt;date&gt; 2018-11-16, 2018-11-11, 2018-11-21, 2018-11-23, 20…\n$ license_number     &lt;chr&gt; \"8002756\", \"S124529\", \"903793\", \"824666\", \"S119138\"…\n$ animal_name        &lt;chr&gt; \"Wall-E\", \"Andre\", \"Mac\", \"Melb\", \"Gingersnap\", \"Co…\n$ species            &lt;chr&gt; \"Dog\", \"Dog\", \"Dog\", \"Cat\", \"Cat\", \"Dog\", \"Dog\", \"C…\n$ primary_breed      &lt;chr&gt; \"Mixed Breed, Medium (up to 44 lbs fully grown)\", \"…\n$ secondary_breed    &lt;chr&gt; \"Mix\", \"Dachshund, Standard Wire Haired\", NA, NA, \"…\n$ zip_code           &lt;chr&gt; \"98108\", \"98117\", \"98136\", \"98117\", \"98144\", \"98103…\n\nCodedim(pets)\n\n[1] 52519     7",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 KW</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#missing-values-and-data-cleaning",
+    "href": "eda/eda-member1.html#missing-values-and-data-cleaning",
+    "title": "Member 1 KW",
+    "section": "Missing Values and Data Cleaning",
+    "text": "Missing Values and Data Cleaning\nBefore exploring naming patterns, I examine missing values to identify potential data quality issues.\n\nCodepets |&gt;\n  summarize(across(everything(), ~ sum(is.na(.)))) |&gt;\n  pivot_longer(\n    everything(),\n    names_to = \"variable\",\n    values_to = \"missing_count\"\n  ) |&gt;\n  arrange(desc(missing_count))\n\n# A tibble: 7 × 2\n  variable           missing_count\n  &lt;chr&gt;                      &lt;int&gt;\n1 secondary_breed            29517\n2 animal_name                  483\n3 zip_code                     397\n4 license_issue_date             0\n5 license_number                 0\n6 species                        0\n7 primary_breed                  0\n\n\nSince our project focuses on cats and dogs, I retain only these two species and remove records with missing or empty animal names. I also standardize capitalization and whitespace to ensure that names with different formatting are counted consistently.\n\nCodepets_clean &lt;- pets |&gt;\n  filter(species %in% c(\"Cat\", \"Dog\")) |&gt;\n  mutate(animal_name = str_squish(str_to_lower(animal_name))) |&gt;\n  filter(!is.na(animal_name), animal_name != \"\")",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 KW</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#distribution-of-pet-species",
+    "href": "eda/eda-member1.html#distribution-of-pet-species",
+    "title": "Member 1 KW",
+    "section": "Distribution of Pet Species",
+    "text": "Distribution of Pet Species\nI first examine the distribution of cats and dogs to understand whether the two groups are equally represented in the dataset.\n\nCodepets_clean |&gt;\n  count(species) |&gt;\n  mutate(proportion = n / sum(n))\n\n# A tibble: 2 × 3\n  species     n proportion\n  &lt;chr&gt;   &lt;int&gt;      &lt;dbl&gt;\n1 Cat     16888      0.325\n2 Dog     35105      0.675\n\n\n\nCodeggplot(pets_clean, aes(x = species, fill = species)) +\n  geom_bar() +\n  labs(\n    title = \"Distribution of Pet Species\",\n    x = \"Species\",\n    y = \"Number of Registration Records\"\n  ) +\n  theme_minimal() +\n  theme(legend.position = \"none\")",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 KW</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#most-popular-pet-names",
+    "href": "eda/eda-member1.html#most-popular-pet-names",
+    "title": "Member 1 KW",
+    "section": "Most Popular Pet Names",
+    "text": "Most Popular Pet Names\nTo explore general naming patterns, I identify the ten most frequently occurring pet names in the dataset.\n\nCodetop_names &lt;- pets_clean |&gt;\n  count(animal_name, sort = TRUE) |&gt;\n  slice_head(n = 10)\n\nggplot(top_names, aes(x = reorder(animal_name, n), y = n)) +\n  geom_col(fill = \"pink\", color = \"lightblue\") +\n  coord_flip() +\n  labs(\n    title = \"Top 10 Most Popular Pet Names\",\n    x = \"Pet Name\",\n    y = \"Frequency\"\n  ) +\n  theme_minimal()",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 KW</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#comparison-of-cat-and-dog-names",
+    "href": "eda/eda-member1.html#comparison-of-cat-and-dog-names",
+    "title": "Member 1 KW",
+    "section": "Comparison of Cat and Dog Names",
+    "text": "Comparison of Cat and Dog Names\nTo explore whether naming preferences differ between cats and dogs, I examine the ten most popular names within each species. I use proportions instead of raw counts because the two species may have different sample sizes.\n\nCodepets_clean |&gt;\n  count(species, animal_name) |&gt;\n  group_by(species) |&gt;\n  mutate(proportion = n / sum(n)) |&gt;\n  slice_max(n, n = 10, with_ties = FALSE) |&gt;\n  ungroup() |&gt;\n  ggplot(aes(x = reorder(animal_name, proportion),\n             y = proportion,\n             fill = species)) +\n  geom_col() +\n  coord_flip() +\n  facet_wrap(~ species, scales = \"free_y\") +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(\n    title = \"Most Popular Names for Cats and Dogs\",\n    x = \"Pet Name\",\n    y = \"Proportion\"\n  ) +\n  theme_minimal() +\n  theme(legend.position = \"none\")",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 KW</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#limitations-and-next-steps",
+    "href": "eda/eda-member1.html#limitations-and-next-steps",
+    "title": "Member 1 KW",
+    "section": "Limitations and Next Steps",
+    "text": "Limitations and Next Steps\nThe dataset only includes registered pets in Seattle, which may not represent all pets in Seattle or across the United States. Differences in geographic coverage, time periods, and data collection methods should also be considered when comparing pet names with U.S. baby names.\nIn the next stage of our project, we will compare popular cat and dog names with U.S. baby names to identify similarities and differences in naming preferences.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 KW</span>"
     ]
   },
   {
     "objectID": "eda/eda-member2.html",
     "href": "eda/eda-member2.html",
-    "title": "Member 2 First Name & Last Name Initial",
+    "title": "Member 2 JL",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "U.S. Baby Name Trends, 2021–2025\nHow stable were the top 100 U.S. baby names from 2021 to 2025?\nI use national baby name data from the U.S. Social Security Administration. Each row reports the number of babies for one combination of name, recorded sex, and birth year. The five annual files contain 158,942 rows in total.\nCodelibrary(tidyverse)\n\nbaby_names &lt;- map(2021:2025, function(year) {\n  read_csv(\n    paste0(\"../data/names/yob\", year, \".txt\"),\n    col_names = c(\"name\", \"sex\", \"births\"),\n    col_types = \"cci\"\n  ) |&gt;\n    mutate(year = year)\n}) |&gt;\n  list_rbind()\n\nglimpse(baby_names)\n\nRows: 158,942\nColumns: 4\n$ name   &lt;chr&gt; \"Olivia\", \"Emma\", \"Charlotte\", \"Amelia\", \"Ava\", \"Sophia\", \"Isab…\n$ sex    &lt;chr&gt; \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\"…\n$ births &lt;int&gt; 17847, 15549, 13368, 13041, 12873, 12585, 11309, 11177, 9495, 8…\n$ year   &lt;int&gt; 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 202…",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 JL</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#top-100-baby-names-by-year",
+    "href": "eda/eda-member2.html#top-100-baby-names-by-year",
+    "title": "Member 2 JL",
+    "section": "Top 100 Baby Names by Year",
+    "text": "Top 100 Baby Names by Year\nI combine the counts for boys and girls with the same name within each year. Then I rank names by their total counts and keep the top 100 for each year.\n\nCodetop100_by_year &lt;- baby_names |&gt;\n  group_by(year, name) |&gt;\n  summarize(total_births = sum(births), .groups = \"drop\") |&gt;\n  group_by(year) |&gt;\n  arrange(desc(total_births), name, .by_group = TRUE) |&gt;\n  slice_head(n = 100) |&gt;\n  mutate(rank = row_number()) |&gt;\n  ungroup()\n\ntop100_by_year |&gt;\n  count(year)\n\n# A tibble: 5 × 2\n   year     n\n  &lt;int&gt; &lt;int&gt;\n1  2021   100\n2  2022   100\n3  2023   100\n4  2024   100\n5  2025   100",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 JL</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#how-stable-were-the-top-100-names",
+    "href": "eda/eda-member2.html#how-stable-were-the-top-100-names",
+    "title": "Member 2 JL",
+    "section": "How Stable Were the Top 100 Names?",
+    "text": "How Stable Were the Top 100 Names?\nI count how many years each name appeared in the top 100 from 2021 to 2025.\n\nCodename_appearances &lt;- top100_by_year |&gt;\n  count(name, name = \"years_in_top100\")\n\nstability_summary &lt;- name_appearances |&gt;\n  count(years_in_top100, name = \"number_of_names\")\n\nstability_summary\n\n# A tibble: 5 × 2\n  years_in_top100 number_of_names\n            &lt;int&gt;           &lt;int&gt;\n1               1              10\n2               2              11\n3               3               7\n4               4               8\n5               5              83\n\n\n\nCodeggplot(stability_summary, aes(x = factor(years_in_top100),\n                              y = number_of_names)) +\n  geom_col(fill = \"#C75683\", width = 0.7) +\n  geom_text(aes(label = number_of_names), vjust = -0.4) +\n  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +\n  labs(\n    title = \"Most Top 100 Baby Names Stayed on the List All Five Years\",\n    x = \"Number of years in the top 100 (2021–2025)\",\n    y = \"Number of names\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nOf the 119 distinct names that made the top 100 at least once, 83 (about 70%) appeared in all five years. Only 10 names appeared in just one year.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 JL</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#comparing-the-2021-and-2025-top-100-lists",
+    "href": "eda/eda-member2.html#comparing-the-2021-and-2025-top-100-lists",
+    "title": "Member 2 JL",
+    "section": "Comparing the 2021 and 2025 Top 100 Lists",
+    "text": "Comparing the 2021 and 2025 Top 100 Lists\n\nCodenames_2021 &lt;- top100_by_year |&gt;\n  filter(year == 2021) |&gt;\n  pull(name)\n\nnames_2025 &lt;- top100_by_year |&gt;\n  filter(year == 2025) |&gt;\n  pull(name)\n\nshared_names &lt;- intersect(names_2021, names_2025)\n\nlength(shared_names)\n\n[1] 83\n\n\nThe 2021 and 2025 top 100 lists shared 83 of their 100 names. All 83 also appeared in the top 100 in each intervening year. The remaining 17 names on the 2025 list were outside the top 100 in 2021.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 JL</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#limitations-and-next-steps",
+    "href": "eda/eda-member2.html#limitations-and-next-steps",
+    "title": "Member 2 JL",
+    "section": "Limitations and Next Steps",
+    "text": "Limitations and Next Steps\nI measure stability by how many years a name appeared in the top 100. A name can appear in all five years and still move considerably up or down in rank.\nFor the group project, we can add up the counts for each baby name across 2021–2025 to create one national top 100 list. Then we can compare the percentage of registered Seattle cats and the percentage of registered Seattle dogs whose names appear on that list.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 JL</span>"
     ]
   },
   {
     "objectID": "eda/eda-member3.html",
     "href": "eda/eda-member3.html",
-    "title": "Member 3 First Name & Last Name Initial",
+    "title": "Member 3 BC",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "U.S. Baby Name Ranking Changes, 2021–2025\nResearch question: How did the popularity rankings of U.S. baby names change from 2021 to 2025, and were these changes different for girls and boys?\nI use the national baby name data published by the U.S. Social Security Administration. Each row records a name, recorded sex, and number of births in a given year. I focus on 2021–2025, which contains 158,942 records in the supplied files. Unlike an analysis that combines counts across sexes, I rank girls’ and boys’ names separately to examine whether their popularity patterns differ.\nCodelibrary(tidyverse)\n\nbaby_names &lt;- map(2021:2025, function(year) {\n  read_csv(\n    paste0(\"../data/names/yob\", year, \".txt\"),\n    col_names = c(\"name\", \"sex\", \"births\"),\n    col_types = \"cci\"\n  ) |&gt;\n    mutate(year = year)\n}) |&gt;\n  list_rbind()\n\nglimpse(baby_names)\n\nRows: 158,942\nColumns: 4\n$ name   &lt;chr&gt; \"Olivia\", \"Emma\", \"Charlotte\", \"Amelia\", \"Ava\", \"Sophia\", \"Isab…\n$ sex    &lt;chr&gt; \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\", \"F\"…\n$ births &lt;int&gt; 17847, 15549, 13368, 13041, 12873, 12585, 11309, 11177, 9495, 8…\n$ year   &lt;int&gt; 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 2021, 202…\n\nCodebaby_names |&gt;\n  count(year, sex, name = \"number_of_records\")\n\n# A tibble: 10 × 3\n    year sex   number_of_records\n   &lt;int&gt; &lt;chr&gt;             &lt;int&gt;\n 1  2021 F                 17676\n 2  2021 M                 14096\n 3  2022 F                 17760\n 4  2022 M                 14333\n 5  2023 F                 17615\n 6  2023 M                 14215\n 7  2024 F                 17726\n 8  2024 M                 14294\n 9  2025 F                 17297\n10  2025 M                 13930",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 BC</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#ranking-names-within-each-year-and-sex",
+    "href": "eda/eda-member3.html#ranking-names-within-each-year-and-sex",
+    "title": "Member 3 BC",
+    "section": "Ranking Names Within Each Year and Sex",
+    "text": "Ranking Names Within Each Year and Sex\nI sort names by their birth counts within each year and recorded sex. A rank of 1 indicates the most frequently reported name for that group. For ties, I use alphabetical order to keep the ranking reproducible.\n\nCoderanked_names &lt;- baby_names |&gt;\n  group_by(year, sex) |&gt;\n  arrange(desc(births), name, .by_group = TRUE) |&gt;\n  mutate(rank = row_number()) |&gt;\n  ungroup()\n\ntop10_by_year &lt;- ranked_names |&gt;\n  filter(rank &lt;= 10)\n\ntop10_by_year |&gt;\n  filter(year %in% c(2021, 2025)) |&gt;\n  select(year, sex, rank, name, births) |&gt;\n  arrange(sex, year, rank)\n\n# A tibble: 40 × 5\n    year sex    rank name      births\n   &lt;int&gt; &lt;chr&gt; &lt;int&gt; &lt;chr&gt;      &lt;int&gt;\n 1  2021 F         1 Olivia     17847\n 2  2021 F         2 Emma       15549\n 3  2021 F         3 Charlotte  13368\n 4  2021 F         4 Amelia     13041\n 5  2021 F         5 Ava        12873\n 6  2021 F         6 Sophia     12585\n 7  2021 F         7 Isabella   11309\n 8  2021 F         8 Mia        11177\n 9  2021 F         9 Evelyn      9495\n10  2021 F        10 Harper      8448\n# ℹ 30 more rows",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 BC</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#how-many-top-names-remained-popular",
+    "href": "eda/eda-member3.html#how-many-top-names-remained-popular",
+    "title": "Member 3 BC",
+    "section": "How Many Top Names Remained Popular?",
+    "text": "How Many Top Names Remained Popular?\nI compare the names appearing in the top 10 and top 100 in 2021 with those in 2025. I calculate the number shared between the two years separately for girls and boys.\n\nCodeoverlap_summary &lt;- expand_grid(sex = c(\"F\", \"M\"), top_n = c(10, 100)) |&gt;\n  mutate(shared_names = map2_int(sex, top_n, function(s, n) {\n    first_year &lt;- ranked_names |&gt;\n      filter(year == 2021, sex == s, rank &lt;= n) |&gt;\n      pull(name)\n    last_year &lt;- ranked_names |&gt;\n      filter(year == 2025, sex == s, rank &lt;= n) |&gt;\n      pull(name)\n    length(intersect(first_year, last_year))\n  })) |&gt;\n  mutate(percent_shared = 100 * shared_names / top_n,\n         sex = recode(sex, F = \"Girls\", M = \"Boys\"))\n\noverlap_summary\n\n# A tibble: 4 × 4\n  sex   top_n shared_names percent_shared\n  &lt;chr&gt; &lt;dbl&gt;        &lt;int&gt;          &lt;dbl&gt;\n1 Girls    10            8             80\n2 Girls   100           79             79\n3 Boys     10            9             90\n4 Boys    100           84             84\n\n\n\nCodeggplot(overlap_summary,\n       aes(x = sex, y = percent_shared, fill = sex)) +\n  geom_col(width = 0.6, show.legend = FALSE) +\n  geom_text(aes(label = paste0(shared_names, \" of \", top_n)),\n            vjust = -0.5) +\n  facet_wrap(~ top_n, labeller = labeller(top_n = c(`10` = \"Top 10\", `100` = \"Top 100\"))) +\n  scale_y_continuous(limits = c(0, 105), breaks = seq(0, 100, 20)) +\n  scale_fill_manual(values = c(\"Girls\" = \"#C75683\", \"Boys\" = \"#438C9E\")) +\n  labs(\n    title = \"Most Popular Baby Names Remained on the Lists\",\n    subtitle = \"Names shared by the 2021 and 2025 rankings\",\n    x = NULL,\n    y = \"Percent of names shared (%)\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nFor the top 10, girls shared 8 of 10 names (80%) between 2021 and 2025, while boys shared 9 of 10 names (90%). For the top 100, girls shared 79 names (79%) and boys shared 84 names (84%). Thus, boys’ lists were slightly more stable by this measure in both comparisons. These percentages describe overlap between the two endpoint years; they do not establish whether a name stayed in the top group every intervening year.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 BC</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#how-did-the-2021-top-10-rankings-move-by-2025",
+    "href": "eda/eda-member3.html#how-did-the-2021-top-10-rankings-move-by-2025",
+    "title": "Member 3 BC",
+    "section": "How Did the 2021 Top 10 Rankings Move by 2025?",
+    "text": "How Did the 2021 Top 10 Rankings Move by 2025?\nEven names that remain popular can change position. I track the 2021 top 10 girls’ and boys’ names to their rankings in 2025. Each line in the plot connects the same name across the two years. Because rank 1 is the most popular, a line moving upward indicates an improvement in rank.\n\nCoderank_changes &lt;- ranked_names |&gt;\n  filter(year == 2021, rank &lt;= 10) |&gt;\n  select(sex, name, rank_2021 = rank) |&gt;\n  left_join(\n    ranked_names |&gt;\n      filter(year == 2025) |&gt;\n      select(sex, name, rank_2025 = rank),\n    by = c(\"sex\", \"name\")\n  ) |&gt;\n  mutate(sex = recode(sex, F = \"Girls\", M = \"Boys\"),\n         rank_change = rank_2025 - rank_2021)\n\nrank_changes |&gt;\n  arrange(sex, rank_2021)\n\n# A tibble: 20 × 5\n   sex   name      rank_2021 rank_2025 rank_change\n   &lt;chr&gt; &lt;chr&gt;         &lt;int&gt;     &lt;int&gt;       &lt;int&gt;\n 1 Boys  Liam              1         1           0\n 2 Boys  Noah              2         2           0\n 3 Boys  Oliver            3         3           0\n 4 Boys  Elijah            4         7           3\n 5 Boys  James             5         6           1\n 6 Boys  William           6         9           3\n 7 Boys  Benjamin          7        11           4\n 8 Boys  Lucas             8        10           2\n 9 Boys  Henry             9         5          -4\n10 Boys  Theodore         10         4          -6\n11 Girls Olivia            1         1           0\n12 Girls Emma              2         3           1\n13 Girls Charlotte         3         2          -1\n14 Girls Amelia            4         4           0\n15 Girls Ava               5        11           6\n16 Girls Sophia            6         5          -1\n17 Girls Isabella          7         7           0\n18 Girls Mia               8         6          -2\n19 Girls Evelyn            9         8          -1\n20 Girls Harper           10        16           6\n\n\n\nCoderank_changes_long &lt;- rank_changes |&gt;\n  pivot_longer(\n    cols = c(rank_2021, rank_2025),\n    names_to = \"year\",\n    values_to = \"rank\"\n  ) |&gt;\n  mutate(year = if_else(year == \"rank_2021\", 2021, 2025))\n\nggplot(rank_changes_long,\n       aes(x = year, y = rank, color = name, group = name)) +\n  geom_line() +\n  geom_point(size = 3) +\n  facet_wrap(~ sex) +\n  scale_x_continuous(breaks = c(2021, 2025)) +\n  scale_y_reverse() +\n  labs(\n    title = \"Rank Changes for the 2021 Top 10 Names\",\n    subtitle = \"Each line connects a name's rank in 2021 and 2025\",\n    x = \"Year\",\n    y = \"Rank (1 = most popular)\",\n    color = \"Baby Name\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\nOlivia remained the top-ranked girls’ name in both 2021 and 2025, and Liam remained the top-ranked boys’ name. Some names moved despite remaining relatively popular: Ava moved from rank 5 to rank 11 among girls, while Theodore moved from rank 10 to rank 4 among boys. This shows why overlap alone does not capture every change in popularity.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 BC</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#limitations-and-next-steps",
+    "href": "eda/eda-member3.html#limitations-and-next-steps",
+    "title": "Member 3 BC",
+    "section": "Limitations and Next Steps",
+    "text": "Limitations and Next Steps\nThis analysis uses SSA birth-name records, not the entire U.S. population. The files reflect recorded sex categories (F and M), and the results depend on the selected years and the top-10/top-100 cutoffs. Ranking by raw birth counts measures popularity within each year and sex, but it does not show changes in each name’s share of births. Also, comparing 2021 with 2025 does not capture every year-to-year fluctuation.\nFor the group project, we can use the SSA data to create a national baby-name reference list for 2021–2025. We can then compare the percentages of registered Seattle cats and dogs whose names appear on that list. This EDA suggests that we should decide whether to combine or separate names by sex and whether to compare name presence or popularity ranks before interpreting similarities between pet names and baby names.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 BC</span>"
     ]
   },
   {
