@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.10.18">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="author" content="Member 1 first and last name initial">
-<meta name="author" content="Member 2 first and last name initial">
-<meta name="author" content="Member 3 first and last name initial">
-<title>Project Title</title>
+
+<meta name="author" content="Kristen Wang">
+<meta name="author" content="Jiwei Liu">
+<meta name="author" content="Blair Chang">
+
+<title>Pets and Babies: Comparing Popular Names</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,42 +29,8 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
+
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
@@ -85,7 +54,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-4d19aefb48ad38ff2cab56a9aaa2cf90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-4d19aefb48ad38ff2cab56a9aaa2cf90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-4d19aefb48ad38ff2cab56a9aaa2cf90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -111,7 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script type="text/javascript" charset="UTF-8">
+}</script>
+
+<script type="text/javascript" charset="UTF-8">
 document.addEventListener('DOMContentLoaded', function () {
 cookieconsent.run({
   "notice_banner_type":"simple",
@@ -126,9 +98,14 @@ cookieconsent.run({
 "language":"en"
   });
 });
-</script><style>html{ scroll-behavior: smooth; }</style>
+</script> 
+  
+<style>html{ scroll-behavior: smooth; }</style>
+
+
 <link rel="stylesheet" href="style/custom.css">
 </head>
+
 <body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -294,7 +271,9 @@ cookieconsent.run({
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -305,13 +284,19 @@ cookieconsent.run({
         <i class="bi bi-search"></i>
       </button>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="./index.html" class="sidebar-logo-link">
-      <img src="./assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="./assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+      <img src="./assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/sidebar-logo.png" alt="Random negative space illustration" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Team Name</a> 
+      <a href="./">Queenslayyyyy</a> 
         <div class="sidebar-tools-main">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
@@ -329,7 +314,7 @@ cookieconsent.run({
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Report</span></a>
   </div>
@@ -342,8 +327,8 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./eda/eda-member1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 1 KW</span></a>
   </div>
@@ -359,7 +344,7 @@ cookieconsent.run({
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -368,8 +353,8 @@ cookieconsent.run({
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./appx/proposal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Pets and Babies: Comparing Popular Names</span></a>
   </div>
@@ -395,36 +380,59 @@ cookieconsent.run({
   </div>
 </li>
       </ul>
-</li>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#motivation" id="toc-motivation" class="nav-link active" data-scroll-target="#motivation">Motivation</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#data-insights" id="toc-data-insights" class="nav-link" data-scroll-target="#data-insights">Data Insights</a>
+  <ul class="collapse">
+  <li><a href="#the-three-lists-start-with-different-names" id="toc-the-three-lists-start-with-different-names" class="nav-link" data-scroll-target="#the-three-lists-start-with-different-names">The three lists start with different names</a></li>
+  <li><a href="#luna-and-oliver-show-two-different-patterns" id="toc-luna-and-oliver-show-two-different-patterns" class="nav-link" data-scroll-target="#luna-and-oliver-show-two-different-patterns">Luna and Oliver show two different patterns</a></li>
+  <li><a href="#cats-and-dogs-share-64-of-their-top-100-names" id="toc-cats-and-dogs-share-64-of-their-top-100-names" class="nav-link" data-scroll-target="#cats-and-dogs-share-64-of-their-top-100-names">Cats and dogs share 64 of their top 100 names</a></li>
+  <li><a href="#dogs-match-the-baby-top-100-list-slightly-more-often" id="toc-dogs-match-the-baby-top-100-list-slightly-more-often" class="nav-link" data-scroll-target="#dogs-match-the-baby-top-100-list-slightly-more-often">Dogs match the baby top-100 list slightly more often</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#limitations-and-future-work" id="toc-limitations-and-future-work" class="nav-link" data-scroll-target="#limitations-and-future-work">Limitations and Future Work</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Project Title</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<main class="content column-body" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pets and Babies: Comparing Popular Names</h1>
 </div>
 
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta column-body">
 
     <div>
     <div class="quarto-title-meta-heading">Authors</div>
     <div class="quarto-title-meta-contents">
-             <p>Member 1 first and last name initial </p>
-             <p>Member 2 first and last name initial </p>
-             <p>Member 3 first and last name initial </p>
+             <p>Kristen Wang </p>
+             <p>Jiwei Liu </p>
+             <p>Blair Chang </p>
           </div>
   </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Wednesday, December 2, 2026</p>
+      <p class="date">Friday, December 11, 2026</p>
     </div>
   </div>
   
@@ -433,17 +441,153 @@ cookieconsent.run({
   
 
 
-</header><p>Your report goes here.</p>
-<div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co"># a test code chunk</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+</header>
+
+
+<section id="motivation" class="level2">
+<h2 class="anchored" data-anchor-id="motivation">Motivation</h2>
+<p>When you hear the name Luna, do you picture a cat, a dog, or a baby? Names like Charlie and Bella can sound familiar in all three settings. We were curious whether the names that feel familiar across groups actually show up near the top of each list. We compared Seattle pet-license records with U.S. baby-name data to see where the lists overlap and how often pets have one of the most popular baby names.</p>
+</section>
+<section id="research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
+<ol type="1">
+<li>What are the most popular names for Seattle cats, Seattle dogs, and U.S. babies?</li>
+<li>How much do the three top-100 lists overlap, and how common are selected names in each group?</li>
+<li>What percentage of cat and dog records match a name on the U.S. baby top-100 list?</li>
+</ol>
+</section>
+<section id="background" class="level2">
+<h2 class="anchored" data-anchor-id="background">Background</h2>
+<p>We ranked names separately for cats, dogs, and babies. Rank 1 means that a name had the highest count in its group. Each top-100 list contains 100 distinct spellings. For example, Bella and Isabella count as two names. When two names had the same count, we sorted them alphabetically.</p>
+<p>We use three ways to compare the groups. <strong>Rank</strong> tells us which names are most popular within a group. <strong>Frequency per 1,000</strong> tells us how common a particular name is, using each group’s own total. <strong>Match rate</strong> tells us what percentage of all named cat or dog records have any name on the baby top-100 list.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p><strong>Seattle pet names.</strong> Seattle collects these records through its pet licensing program. We used the OpenIntro copy of the dataset, which contains 52,519 license records dated 2003–2018. Each row is a license record. We used the animal name and species for the comparisons and the license issue date to describe the dataset’s coverage. We kept cats and dogs, removed missing or blank names, and standardized capitalization and spacing. This left 16,888 cat records and 35,105 dog records. <a href="https://data.seattle.gov/Community/Seattle-Pet-Licenses/jguv-t9rb">City of Seattle data</a> · <a href="https://www.openintro.org/data/index.php?data=seattlepets">OpenIntro dataset</a></p>
+<p><strong>U.S. baby names.</strong> We used the Social Security Administration’s national baby-name files for 2021–2025. The SSA compiles these counts from Social Security card applications. Each row gives a count for one first-name spelling, recorded sex, and birth year. The five files contain 158,942 rows. We combined the recorded counts across sexes and years for each spelling before ranking baby names. The denominator for baby-name frequencies is the sum of the counts in the five files. <a href="https://www.ssa.gov/oact/babynames/limits.html">SSA national baby-name files</a></p>
+</section>
+<section id="data-insights" class="level2">
+<h2 class="anchored" data-anchor-id="data-insights">Data Insights</h2>
+<section id="the-three-lists-start-with-different-names" class="level3">
+<h3 class="anchored" data-anchor-id="the-three-lists-start-with-different-names">The three lists start with different names</h3>
+<p>Luna ranks first among Seattle cats, Lucy ranks first among Seattle dogs, and Liam ranks first among U.S. babies in our data. Luna, Lucy, Bella, Charlie, and Max appear in both pet top tens. Oliver is the only name shared by the cat and baby top tens. It ranks seventh for cats and fourth for babies. The dog and baby top tens have no names in common.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Rank</th>
+<th style="text-align: left;">Seattle cats</th>
+<th style="text-align: left;">Seattle dogs</th>
+<th style="text-align: left;">U.S. babies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Luna</td>
+<td style="text-align: left;">Lucy</td>
+<td style="text-align: left;">Liam</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Lucy</td>
+<td style="text-align: left;">Charlie</td>
+<td style="text-align: left;">Noah</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Lily</td>
+<td style="text-align: left;">Bella</td>
+<td style="text-align: left;">Olivia</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Max</td>
+<td style="text-align: left;">Luna</td>
+<td style="text-align: left;">Oliver</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Bella</td>
+<td style="text-align: left;">Daisy</td>
+<td style="text-align: left;">Emma</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Charlie</td>
+<td style="text-align: left;">Cooper</td>
+<td style="text-align: left;">Charlotte</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">Oliver</td>
+<td style="text-align: left;">Max</td>
+<td style="text-align: left;">Amelia</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">Jack</td>
+<td style="text-align: left;">Lola</td>
+<td style="text-align: left;">Sophia</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">Sophie</td>
+<td style="text-align: left;">Molly</td>
+<td style="text-align: left;">James</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">Leo</td>
+<td style="text-align: left;">Stella</td>
+<td style="text-align: left;">Elijah</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="luna-and-oliver-show-two-different-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="luna-and-oliver-show-two-different-patterns">Luna and Oliver show two different patterns</h3>
+<p>About seven of every 1,000 cat or dog records used the name Luna, compared with just over two in every 1,000 recorded baby names. Oliver was close to four per 1,000 in all three groups. Looking in the other direction, Liam and Noah led the baby list and appeared in fewer than one in 1,000 records for each pet group.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/report-name-frequencies.png" class="img-fluid figure-img" alt="Grouped bars show that Luna and Lucy were more frequent in pet records, Liam and Noah were more frequent in baby records, and Oliver had similar frequencies across groups."></p>
+<figcaption>Frequency per 1,000 for selected names in each group.</figcaption>
+</figure>
 </div>
+</section>
+<section id="cats-and-dogs-share-64-of-their-top-100-names" class="level3">
+<h3 class="anchored" data-anchor-id="cats-and-dogs-share-64-of-their-top-100-names">Cats and dogs share 64 of their top 100 names</h3>
+<p>The cat and dog top-100 lists have 64 names in common. That includes 52 names found on both pet lists and 12 found on all three lists. The 12 shared by all three include Luna, Oliver, Lily, and Henry.</p>
+<p>Of the 100 popular baby names, 18 appear on at least one pet list and 82 are outside both pet lists. Here, being outside a list means that a name ranked below the cutoff or did not appear in the underlying records.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/report-top-100-overlap.png" class="img-fluid figure-img" alt="The Venn diagram has 33 cat-only names, 33 dog-only names, 82 baby-only names, 52 cat-and-dog-only names, 3 cat-and-baby-only names, 3 dog-and-baby-only names, and 12 names shared by all three groups."></p>
+<figcaption>Each number counts distinct names in that region. Circle areas do not encode counts.</figcaption>
+</figure>
+</div>
+</section>
+<section id="dogs-match-the-baby-top-100-list-slightly-more-often" class="level3">
+<h3 class="anchored" data-anchor-id="dogs-match-the-baby-top-100-list-slightly-more-often">Dogs match the baby top-100 list slightly more often</h3>
+<p>We looked up every name in the cleaned cat and dog records in the national baby top-100 list. We found matches for 1,089 of 16,888 cat records (6.45%) and 2,682 of 35,105 dog records (7.64%). The dog match rate was 1.19 percentage points higher than the cat match rate. In practical terms, about seven out of every 100 named pet records matched one of the most popular baby names, with a small difference between the two species.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Popular names looked most similar across cats and dogs. They shared five of their top ten names and almost two-thirds of their top 100. A few names, such as Oliver, were similarly common across pets and babies. Most of the baby top 100 stayed outside both pet top-100 lists. We also found that dog records matched popular baby names slightly more often than cat records did. Together, these results show where the groups share familiar names and how far that overlap extends.</p>
+</section>
+<section id="limitations-and-future-work" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-future-work">Limitations and Future Work</h2>
+<ul>
+<li><strong>Place and coverage.</strong> The pet data cover licensed animals in Seattle, while the baby data are nationwide and come from Social Security card applications. Unlicensed pets and some rare baby names are missing from the comparison.</li>
+<li><strong>Time periods.</strong> The pet records date from 2003–2018 and are concentrated in 2017 and 2018. The baby data cover 2021–2025. The data give us two snapshots from different periods, which limits what we can say about naming choices made at the same time.</li>
+<li><strong>Exact spelling and the top-100 cutoff.</strong> Similar spellings are counted separately. A name just below rank 100 is excluded from the overlap count, even when its frequency is close to that of a name just above the cutoff.</li>
+</ul>
+<p>A follow-up could compare Seattle-area babies and pets in the same years and repeat the analysis with several rank cutoffs. This would help show how much the overlap depends on geography, time period, and where we draw the line between popular and less common names.</p>
 
 
-<!-- -->
+</section>
 
-
-</main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -526,57 +670,6 @@ cookieconsent.run({
         container: window.document.getElementById('quarto-embedded-source-code-modal')
       });
       clipboardModal.on('success', onCopySuccess);
-    }
-    const viewSource = window.document.getElementById('quarto-view-source') ||
-                       window.document.getElementById('quarto-code-tools-source');
-    if (viewSource) {
-      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-      viewSource.addEventListener("click", function(e) {
-        if (sourceUrl) {
-          // rstudio viewer pane
-          if (/\bcapabilities=\b/.test(window.location)) {
-            window.open(sourceUrl);
-          } else {
-            window.location.href = sourceUrl;
-          }
-        } else {
-          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-          modal.show();
-        }
-        return false;
-      });
-    }
-    function toggleCodeHandler(show) {
-      return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
-          if (show) {
-            details.open = true;
-          } else {
-            details.removeAttribute("open");
-          }
-        }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
-        const fromCls = show ? "hidden" : "unhidden";
-        const toCls = show ? "unhidden" : "hidden";
-        for (let i=0; i<cellCodeDivs.length; i++) {
-          const codeDiv = cellCodeDivs[i];
-          if (codeDiv.classList.contains(fromCls)) {
-            codeDiv.classList.remove(fromCls);
-            codeDiv.classList.add(toCls);
-          } 
-        }
-        return false;
-      }
-    }
-    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-    if (hideAllCode) {
-      hideAllCode.addEventListener("click", toggleCodeHandler(false));
-    }
-    const showAllCode = window.document.getElementById("quarto-show-all-code");
-    if (showAllCode) {
-      showAllCode.addEventListener("click", toggleCodeHandler(true));
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -911,27 +1004,19 @@ cookieconsent.run({
       }
     }
   });
-  </script><nav class="page-navigation column-page-right"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
       <a href="./eda/eda-member1.html" class="pagination-link" aria-label="Member 1 KW">
         <span class="nav-page-text"><span class="chapter-title">Member 1 KW</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
-</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Report"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a><span class="co">---</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>Your report goes here.</span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-label="7"></a><span class="in">```{r}</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-label="8"></a><span class="co"># a test code chunk</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-label="9"></a><span class="in">```</span></span>
-</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
-</div></div></div></div></div>
+</nav>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
+<footer class="footer">
+  <div class="nav-footer">
     <div class="nav-footer-left">
       &nbsp;
     </div>   
@@ -943,6 +1028,8 @@ cookieconsent.run({
     </div>
   </div>
 </footer>
+
+
 
 
 <script src="site_libs/quarto-html/zenscroll-min.js"></script>

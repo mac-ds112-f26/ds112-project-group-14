@@ -2,9 +2,69 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Project Title",
+    "title": "Pets and Babies: Comparing Popular Names",
     "section": "",
-    "text": "Your report goes here.\n\nCode# a test code chunk",
+    "text": "Motivation\nWhen you hear the name Luna, do you picture a cat, a dog, or a baby? Names like Charlie and Bella can sound familiar in all three settings. We were curious whether the names that feel familiar across groups actually show up near the top of each list. We compared Seattle pet-license records with U.S. baby-name data to see where the lists overlap and how often pets have one of the most popular baby names.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#research-questions",
+    "href": "index.html#research-questions",
+    "title": "Pets and Babies: Comparing Popular Names",
+    "section": "Research Questions",
+    "text": "Research Questions\n\nWhat are the most popular names for Seattle cats, Seattle dogs, and U.S. babies?\nHow much do the three top-100 lists overlap, and how common are selected names in each group?\nWhat percentage of cat and dog records match a name on the U.S. baby top-100 list?",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#background",
+    "href": "index.html#background",
+    "title": "Pets and Babies: Comparing Popular Names",
+    "section": "Background",
+    "text": "Background\nWe ranked names separately for cats, dogs, and babies. Rank 1 means that a name had the highest count in its group. Each top-100 list contains 100 distinct spellings. For example, Bella and Isabella count as two names. When two names had the same count, we sorted them alphabetically.\nWe use three ways to compare the groups. Rank tells us which names are most popular within a group. Frequency per 1,000 tells us how common a particular name is, using each group’s own total. Match rate tells us what percentage of all named cat or dog records have any name on the baby top-100 list.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#data",
+    "href": "index.html#data",
+    "title": "Pets and Babies: Comparing Popular Names",
+    "section": "Data",
+    "text": "Data\nSeattle pet names. Seattle collects these records through its pet licensing program. We used the OpenIntro copy of the dataset, which contains 52,519 license records dated 2003–2018. Each row is a license record. We used the animal name and species for the comparisons and the license issue date to describe the dataset’s coverage. We kept cats and dogs, removed missing or blank names, and standardized capitalization and spacing. This left 16,888 cat records and 35,105 dog records. City of Seattle data · OpenIntro dataset\nU.S. baby names. We used the Social Security Administration’s national baby-name files for 2021–2025. The SSA compiles these counts from Social Security card applications. Each row gives a count for one first-name spelling, recorded sex, and birth year. The five files contain 158,942 rows. We combined the recorded counts across sexes and years for each spelling before ranking baby names. The denominator for baby-name frequencies is the sum of the counts in the five files. SSA national baby-name files",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#data-insights",
+    "href": "index.html#data-insights",
+    "title": "Pets and Babies: Comparing Popular Names",
+    "section": "Data Insights",
+    "text": "Data Insights\n\nThe three lists start with different names\nLuna ranks first among Seattle cats, Lucy ranks first among Seattle dogs, and Liam ranks first among U.S. babies in our data. Luna, Lucy, Bella, Charlie, and Max appear in both pet top tens. Oliver is the only name shared by the cat and baby top tens. It ranks seventh for cats and fourth for babies. The dog and baby top tens have no names in common.\n\n\n\nRank\nSeattle cats\nSeattle dogs\nU.S. babies\n\n\n\n\n1\nLuna\nLucy\nLiam\n\n\n2\nLucy\nCharlie\nNoah\n\n\n3\nLily\nBella\nOlivia\n\n\n4\nMax\nLuna\nOliver\n\n\n5\nBella\nDaisy\nEmma\n\n\n6\nCharlie\nCooper\nCharlotte\n\n\n7\nOliver\nMax\nAmelia\n\n\n8\nJack\nLola\nSophia\n\n\n9\nSophie\nMolly\nJames\n\n\n10\nLeo\nStella\nElijah\n\n\n\n\n\nLuna and Oliver show two different patterns\nAbout seven of every 1,000 cat or dog records used the name Luna, compared with just over two in every 1,000 recorded baby names. Oliver was close to four per 1,000 in all three groups. Looking in the other direction, Liam and Noah led the baby list and appeared in fewer than one in 1,000 records for each pet group.\n\n\n\nFrequency per 1,000 for selected names in each group.\n\n\n\n\nCats and dogs share 64 of their top 100 names\nThe cat and dog top-100 lists have 64 names in common. That includes 52 names found on both pet lists and 12 found on all three lists. The 12 shared by all three include Luna, Oliver, Lily, and Henry.\nOf the 100 popular baby names, 18 appear on at least one pet list and 82 are outside both pet lists. Here, being outside a list means that a name ranked below the cutoff or did not appear in the underlying records.\n\n\n\nEach number counts distinct names in that region. Circle areas do not encode counts.\n\n\n\n\nDogs match the baby top-100 list slightly more often\nWe looked up every name in the cleaned cat and dog records in the national baby top-100 list. We found matches for 1,089 of 16,888 cat records (6.45%) and 2,682 of 35,105 dog records (7.64%). The dog match rate was 1.19 percentage points higher than the cat match rate. In practical terms, about seven out of every 100 named pet records matched one of the most popular baby names, with a small difference between the two species.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#conclusion",
+    "href": "index.html#conclusion",
+    "title": "Pets and Babies: Comparing Popular Names",
+    "section": "Conclusion",
+    "text": "Conclusion\nPopular names looked most similar across cats and dogs. They shared five of their top ten names and almost two-thirds of their top 100. A few names, such as Oliver, were similarly common across pets and babies. Most of the baby top 100 stayed outside both pet top-100 lists. We also found that dog records matched popular baby names slightly more often than cat records did. Together, these results show where the groups share familiar names and how far that overlap extends.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#limitations-and-future-work",
+    "href": "index.html#limitations-and-future-work",
+    "title": "Pets and Babies: Comparing Popular Names",
+    "section": "Limitations and Future Work",
+    "text": "Limitations and Future Work\n\nPlace and coverage. The pet data cover licensed animals in Seattle, while the baby data are nationwide and come from Social Security card applications. Unlicensed pets and some rare baby names are missing from the comparison.\nTime periods. The pet records date from 2003–2018 and are concentrated in 2017 and 2018. The baby data cover 2021–2025. The data give us two snapshots from different periods, which limits what we can say about naming choices made at the same time.\nExact spelling and the top-100 cutoff. Similar spellings are counted separately. A name just below rank 100 is excluded from the overlap count, even when its frequency is close to that of a name just above the cutoff.\n\nA follow-up could compare Seattle-area babies and pets in the same years and repeat the analysis with several rank cutoffs. This would help show how much the overlap depends on geography, time period, and where we draw the line between popular and less common names.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
     ]
