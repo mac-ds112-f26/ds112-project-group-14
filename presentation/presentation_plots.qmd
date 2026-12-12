@@ -1,0 +1,257 @@
+---
+title: "Pets and Babies: Presentation Figures"
+author: "Kristen, Blair, and Jiwei"
+format: html
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Setup
+
+```{r}
+library(tidyverse)
+library(scales)
+library(ggforce)
+library(openintro)
+
+colors <- c(Cat = "#D99CA6", Dog = "#D0AA82", Baby = "#90ADC3")
+bg <- "#F5F1E8"
+ink <- "#50443D"
+
+theme_names <- function() {
+  theme_minimal(base_size = 15) +
+    theme(text = element_text(color = ink),
+          plot.title = element_text(face = "bold", size = 21),
+          plot.subtitle = element_text(color = "#77716C"),
+          plot.caption = element_text(color = "#77716C"),
+          axis.text = element_text(color = ink),
+          panel.grid.minor = element_blank(),
+          panel.grid.major.y = element_blank(),
+          panel.grid.major.x = element_line(color = "#E0DAD0"),
+          plot.background = element_rect(fill = bg, color = NA),
+          panel.background = element_rect(fill = bg, color = NA),
+          legend.position = "top", legend.title = element_blank())
+}
+
+save_plot <- function(p, filename, width = 10, height = 7) {
+  ggsave(
+    filename = filename,
+    plot = p,
+    width = width,
+    height = height,
+    dpi = 300,
+    bg = bg
+  )
+  print(p)
+}
+```
+
+# Data Import and Cleaning
+
+Seattle pet registrations are from OpenIntro (2003–2018). National baby names are read from the local SSA ZIP file and restricted to 2021–2025. SSA suppresses rare names, so baby shares use the total births represented in the published files.
+
+```{r}
+pets_raw <- openintro::seattlepets
+
+ssa_zip <- "names.zip"
+if (!file.exists(ssa_zip)) {
+  stop("Please place names.zip in the same folder as this QMD file.")
+}
+ssa_dir <- tempfile("baby_names_")
+dir.create(ssa_dir)
+years <- 2021:2025
+ssa_files <- paste0("yob", years, ".txt")
+available_files <- unzip(ssa_zip, list = TRUE)$Name
+if (!all(ssa_files %in% available_files)) {
+  stop(paste("Missing SSA files:", paste(setdiff(ssa_files, available_files), collapse = ", ")))
+}
+unzip(ssa_zip, files = ssa_files, exdir = ssa_dir)
+babies_raw <- map_dfr(years, function(y) {
+  read_csv(file.path(ssa_dir, paste0("yob", y, ".txt")),
+           col_names = c("name", "sex", "n"),
+           show_col_types = FALSE) |>
+    mutate(year = y)
+})
+
+clean_name <- function(x) str_to_title(str_squish(as.character(x)))
+
+pets <- pets_raw |>
+  transmute(name = clean_name(animal_name),
+            species = str_to_title(str_trim(species))) |>
+  filter(species %in% c("Cat", "Dog"), !is.na(name), name != "")
+
+babies <- babies_raw |>
+  transmute(name = clean_name(name), year = as.integer(year),
+            births = as.numeric(n)) |>
+  filter(between(year, 2021, 2025), !is.na(name), name != "",
+         !is.na(births), births > 0)
+
+stopifnot(nrow(pets) > 0, nrow(babies) > 0)
+stopifnot(all(c("Cat", "Dog") %in% pets$species))
+
+pet_counts <- pets |> count(species, name, name = "count")
+baby_counts <- babies |> group_by(name) |>
+  summarise(count = sum(births), .groups = "drop") |>
+  mutate(species = "Baby", share = count / sum(count))
+
+# Within-species proportions for the individual top-10 plots.
+pet_within <- pet_counts |> group_by(species) |>
+  mutate(share = count / sum(count)) |> ungroup()
+
+# Combined pet denominator for stacked cat + dog comparisons.
+pet_combined <- pet_counts |> mutate(share = count / nrow(pets))
+
+rank_names <- function(data, k) {
+  data |> arrange(desc(count), name) |> slice_head(n = k)
+}
+
+source_note <- "Source: Seattle Pets (2003–2018) & SSA Baby Names (2021–2025)"
+```
+
+# Slide 8: Top 10 Names
+
+```{r}
+make_top_plot <- function(data, group, subtitle) {
+  data |> rank_names(10) |>
+    ggplot(aes(x = share, y = fct_reorder(name, share))) +
+    geom_col(fill = colors[[group]], width = 0.75) +
+    geom_text(aes(label = percent(share, accuracy = 0.01)),
+              hjust = -0.15, color = ink, size = 3.8) +
+    scale_x_continuous(labels = label_percent(accuracy = 0.1),
+                       expand = expansion(mult = c(0, 0.22))) +
+    coord_cartesian(xlim = c(0, max(0.012, max(pet_within$share),
+                                        max(baby_counts$share)) * 1.15)) +
+    labs(title = paste("Top 10", group, "Names"), subtitle = subtitle,
+         x = NULL, y = NULL) + theme_names()
+}
+
+p_cat <- make_top_plot(filter(pet_within, species == "Cat"), "Cat", "Seattle")
+save_plot(p_cat, "top10_cat.png", 5, 6)
+
+p_dog <- make_top_plot(filter(pet_within, species == "Dog"), "Dog", "Seattle")
+save_plot(p_dog, "top10_dog.png", 5, 6)
+
+p_baby <- make_top_plot(baby_counts, "Baby", "United States, 2021–2025")
+save_plot(p_baby, "top10_baby.png", 5, 6)
+```
+
+# Slides 10–11: Name Popularity Comparisons
+
+```{r}
+pet_total <- pet_counts |> group_by(name) |>
+  summarise(count = sum(count), .groups = "drop")
+
+comparison_data <- bind_rows(
+  select(pet_combined, name, species, share),
+  select(baby_counts, name, species, share)
+)
+
+make_comparison <- function(selected, title, subtitle, baby_first = FALSE) {
+  d <- expand_grid(name = selected, species = c("Cat", "Dog", "Baby")) |>
+    left_join(comparison_data, by = c("name", "species")) |>
+    mutate(share = replace_na(share, 0),
+           row = match(name, rev(selected)),
+           offset = if_else(species == "Baby", -0.19, 0.19) *
+             (if (baby_first) -1 else 1)) |>
+    group_by(name) |>
+    mutate(cat_share = share[species == "Cat"],
+           xmin = if_else(species == "Dog", cat_share, 0),
+           xmax = xmin + share) |> ungroup()
+
+  ggplot(d) +
+    geom_rect(aes(xmin = xmin, xmax = xmax,
+                  ymin = row + offset - 0.17,
+                  ymax = row + offset + 0.17, fill = species)) +
+    scale_fill_manual(values = colors, breaks = names(colors)) +
+    scale_y_continuous(breaks = seq_along(selected), labels = rev(selected)) +
+    scale_x_continuous(labels = label_percent(accuracy = 0.1),
+                       expand = expansion(mult = c(0, 0.06))) +
+    labs(title = title, subtitle = subtitle,
+         x = "Percentage of Records or Births", y = NULL,
+         caption = source_note) + theme_names()
+}
+
+# Slide 10: use the exact name selection and order shown in the presentation.
+# The original selection rule is unavailable; shares are calculated from data.
+top_pet <- c("Luna", "Jack", "Lily", "Oliver", "Cooper",
+             "Chloe", "Henry", "Leo", "Zoe", "Riley")
+top_baby <- rank_names(baby_counts, 10)$name
+
+p_pet_vs_baby <- make_comparison(top_pet, "Top Pet Names vs. Baby Names",
+  "Top 10 Seattle pet names and their popularity among U.S. babies")
+save_plot(p_pet_vs_baby, "pet_vs_baby.png")
+
+p_baby_vs_pet <- make_comparison(top_baby, "Top Baby Names vs. Pet Names",
+  "Top 10 U.S. baby names and their popularity among Seattle pets", TRUE)
+save_plot(p_baby_vs_pet, "baby_vs_pet.png")
+```
+
+# Slide 13: Top 100 Name Overlap
+
+```{r}
+cat100 <- pet_counts |> filter(species == "Cat") |> rank_names(100) |> pull(name)
+dog100 <- pet_counts |> filter(species == "Dog") |> rank_names(100) |> pull(name)
+baby100 <- baby_counts |> rank_names(100) |> pull(name)
+
+all_three <- Reduce(intersect, list(cat100, dog100, baby100))
+regions <- tibble(
+  x = c(-0.85, 0.85, 0, 0, -0.48, 0.48, 0),
+  y = c(0.35, 0.35, -0.95, 0.85, -0.43, -0.43, 0.05),
+  n = c(length(setdiff(cat100, union(dog100, baby100))),
+        length(setdiff(dog100, union(cat100, baby100))),
+        length(setdiff(baby100, union(cat100, dog100))),
+        length(setdiff(intersect(cat100, dog100), baby100)),
+        length(setdiff(intersect(cat100, baby100), dog100)),
+        length(setdiff(intersect(dog100, baby100), cat100)),
+        length(all_three))
+)
+circles <- tibble(species = c("Cat", "Dog", "Baby"),
+                  x0 = c(-0.62, 0.62, 0), y0 = c(0.48, 0.48, -0.55), r = 1)
+labels <- tibble(x = c(-0.95, 0.95, 0), y = c(1.05, 1.05, -1.25),
+                 label = c("Cats", "Dogs", "Babies"))
+
+p_overlap <- ggplot() +
+  geom_circle(data = circles, aes(x0 = x0, y0 = y0, r = r,
+                                   fill = species, color = species), alpha = 0.55) +
+  geom_text(data = regions, aes(x, y, label = n), size = 9,
+            fontface = "bold", color = ink) +
+  geom_text(data = labels, aes(x, y, label = label), size = 7,
+            fontface = "bold", color = ink) +
+  scale_fill_manual(values = colors) + scale_color_manual(values = colors) +
+  coord_fixed() + theme_void() +
+  theme(legend.position = "none", plot.background = element_rect(fill = bg, color = NA),
+        plot.margin = margin(15, 15, 15, 15))
+save_plot(p_overlap, "name_overlap.png", 8, 7)
+```
+
+# Slide 15: Baby Name Matching
+
+```{r}
+matching <- pets |> group_by(species) |>
+  summarise(total = n(), matched = sum(name %in% baby100),
+            rate = matched / total, .groups = "drop")
+
+difference <- with(matching, rate[species == "Dog"] - rate[species == "Cat"])
+
+p_matching <- ggplot(matching, aes(species, rate, fill = species)) +
+  geom_col(width = 0.55) +
+  geom_text(aes(label = percent(rate, accuracy = 0.01)),
+            vjust = -0.5, size = 8, fontface = "bold", color = ink) +
+  geom_text(aes(y = rate / 2, label = paste(comma(matched), "/", comma(total))),
+            size = 5, color = ink) +
+  scale_fill_manual(values = colors) +
+  scale_x_discrete(labels = c(Cat = "Cats", Dog = "Dogs")) +
+  scale_y_continuous(labels = label_percent(),
+                     limits = c(0, max(0.10, max(matching$rate) * 1.2)),
+                     expand = expansion(mult = c(0, 0))) +
+  labs(title = "Which Pets Are More Likely to Share Baby Names?",
+       subtitle = "Percentage of pet records matching the U.S. Top 100 baby names",
+       x = NULL, y = "Percentage of Registration Records",
+       caption = paste0("Difference: ", round(difference * 100, 2),
+                        " percentage points (Dogs - Cats)\n", source_note)) +
+  theme_names() + theme(legend.position = "none", panel.grid.major.x = element_blank(),
+                        panel.grid.major.y = element_line(color = "#E0DAD0"))
+save_plot(p_matching, "matching_rate.png")
+```
