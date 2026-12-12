@@ -45,9 +45,7 @@ book:
 
 format:
   html:
-    theme:
-      light: flatly
-      dark: darkly
+    theme: flatly
     search: true
     toc: true
     toc-depth: 3
@@ -60,7 +58,7 @@ format:
     code-link: true
     code-line-numbers: true
     code-block-bg: true
-    code-block-border-left: "#1482FA"
+    code-block-border-left: "#CC9B69"
     code-tools: true
     page-layout: full
     code-fold: true

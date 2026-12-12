@@ -1,13 +1,83 @@
+
+/* ==================================================
+   PETS AND BABIES: COMPARING POPULAR NAMES
+   Queenslayyyyy | STAT 112
+
+   Original Typography + Warm Pastel Theme
+   + Dynamic Timeline Dot Navigation
+   ================================================== */
+
+
+/* ==================================================
+   01. ORIGINAL GOOGLE FONTS
+   ================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
 @import url('https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
-* {
-  font-family: 'Poppins', sans-serif;
+
+/* ==================================================
+   02. COLOR PALETTE
+   ================================================== */
+
+:root {
+  --cream: #F5F1E8;
+  --sidebar-beige: #EAE2D5;
+  --title-beige: #EBDFCE;
+
+  --pink: #E9ACA7;
+  --caramel: #CC9B69;
+  --blue: #819BB1;
+  --sage: #7E9B85;
+
+  --light-pink: #EED3D0;
+  --light-blue: #D5E2E9;
+  --light-caramel: #E9D8C2;
+  --light-green: #D9E3D5;
+
+  --brown: #403630;
+  --muted-brown: #796D61;
+  --dark-green: #405C47;
+
+  --border-color: #D8CCBC;
+  --timeline-color: #D2C5B4;
+
+  --bs-body-bg: #F5F1E8;
+  --bs-body-color: #403630;
+  --bs-link-color: #536F5A;
+  --bs-link-hover-color: #956438;
 }
 
-pre, code, kbd, samp, .sourceCode, .cell-code {
-  font-family: "Fira Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+/* ==================================================
+   03. ORIGINAL TYPOGRAPHY
+   ================================================== */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cream) !important;
+  color: var(--brown);
+  line-height: 1.8;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+pre, code, kbd, samp,
+.sourceCode, .cell-code,
+pre *, code *, .sourceCode * {
+  font-family: "Fira Mono",
+               SFMono-Regular,
+               Menlo,
+               Monaco,
+               Consolas,
+               "Liberation Mono",
+               "Courier New",
+               monospace;
 }
 
 kbd {
@@ -15,67 +85,675 @@ kbd {
   padding: .2em;
 }
 
-h2 {
-  margin-top: 4em;
-}
-
-h3 {
-  margin-top: 3em;
-}
-
-.menu-text, .nav-link, #toc-title {
-  font-size: .9em;
-}
-
-.text-start, .chapter-number {
+.text-start,
+.chapter-number {
   font-weight: bold;
 }
 
-.sidebar-item-text.sidebar-link.active, .sidebar-item-text.sidebar-link.active .chapter-number {
-  color: #18bc9c;
+p {
+  line-height: 1.8;
 }
 
-p + ul, p + ol {
+p + ul,
+p + ol {
   margin-top: -1em;
 }
 
-a:link {
-  text-decoration: none;
+
+/* ==================================================
+   04. WEBSITE BACKGROUND
+   ================================================== */
+
+#quarto-content {
+  background-color: var(--cream);
 }
-a:visited {
-  text-decoration: none;
+
+main.content {
+  color: var(--brown);
 }
-a:hover {
-  text-decoration: underline;
+
+#quarto-margin-sidebar {
+  background-color: transparent;
 }
-a:active {
+
+
+/* ==================================================
+   05. LEFT SIDEBAR
+   ================================================== */
+
+#quarto-sidebar {
+  background-color: var(--sidebar-beige) !important;
+  border-right: 1px solid var(--border-color);
+}
+
+.sidebar-title,
+.sidebar-title a {
+  color: var(--brown) !important;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-logo {
+  max-width: 160px;
+  border-radius: 18px;
+}
+
+.sidebar-item-text {
+  color: var(--brown);
+}
+
+.menu-text {
+  font-size: .9em;
+}
+
+.sidebar-item-container {
+  border-radius: 8px;
+  margin-bottom: 4px;
+  transition: background-color 0.25s ease;
+}
+
+.sidebar-item-container:hover {
+  background-color: var(--light-caramel);
+}
+
+.sidebar-item-text.sidebar-link.active,
+.sidebar-item-text.sidebar-link.active .chapter-number,
+.sidebar-item-container .active {
+  color: var(--dark-green) !important;
+  font-weight: 700;
+}
+
+.sidebar-item-container .active {
+  background-color: var(--light-green);
+  border-radius: 8px;
+}
+
+.sidebar-item-section {
+  margin-top: 12px;
+}
+
+#quarto-sidebar a {
   text-decoration: none;
 }
 
-.code-tools-button {
-  padding: .2em .5em;
-  background-color: #ffffff;
+
+/* ==================================================
+   06. SEARCH BAR
+   ================================================== */
+
+#quarto-search .aa-Form {
+  background-color: #FAF7F1 !important;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+#quarto-search .aa-Form:focus-within {
+  border-color: var(--sage);
+  box-shadow:
+    0 0 0 3px rgba(126, 155, 133, 0.15);
+}
+
+
+/* ==================================================
+   07. MAIN TITLE BANNER
+   ================================================== */
+
+#title-block-header {
+  background-color: var(--title-beige);
+  border: 1px solid #E0D2BF;
+  border-radius: 22px;
+
+  padding: 32px;
+  margin-top: 12px;
+  margin-bottom: 38px;
+
+  box-shadow:
+    0 5px 18px rgba(64, 54, 48, 0.06);
+}
+
+
+/* Four-color decorative strip */
+
+#title-block-header::before {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 6px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+
+  background: linear-gradient(
+    to right,
+    var(--pink) 0%,
+    var(--pink) 25%,
+    var(--caramel) 25%,
+    var(--caramel) 50%,
+    var(--blue) 50%,
+    var(--blue) 75%,
+    var(--sage) 75%,
+    var(--sage) 100%
+  );
+}
+
+
+/* ==================================================
+   08. TITLE AND AUTHOR TYPOGRAPHY
+   ================================================== */
+
+h1.title {
+  color: var(--brown) !important;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+
+.subtitle {
+  color: var(--muted-brown);
+}
+
+.quarto-title-meta {
+  margin-top: 22px;
+}
+
+.quarto-title-meta-heading {
+  color: var(--muted-brown);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.quarto-title-meta-contents {
+  color: var(--brown);
+  line-height: 1.7;
+}
+
+
+/* ==================================================
+   09. SECTION HEADINGS
+   ================================================== */
+
+main.content h1:not(.title),
+main.content h2 {
+  color: var(--brown);
+  font-weight: 700;
+  border-bottom: 2px solid var(--caramel);
+
+  padding-bottom: 12px;
+  margin-top: 42px;
+  margin-bottom: 24px;
+}
+
+main.content h3 {
+  color: #536F5A;
+  font-weight: 600;
+  margin-top: 30px;
+  margin-bottom: 16px;
+}
+
+main.content h4 {
+  color: var(--brown);
+  font-weight: 600;
+  margin-top: 24px;
+}
+
+hr {
   border: none;
-  color: #161a20;
+  height: 1px;
+  background-color: var(--border-color);
+  opacity: 1;
+  margin: 32px 0;
+}
+
+
+/* ==================================================
+   10. DYNAMIC DOT NAVIGATION
+   ================================================== */
+
+#TOC {
+  font-size: 0.9rem;
+  padding-left: 5px;
+}
+
+#TOC #toc-title {
+  color: var(--brown);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  margin-bottom: 20px;
+}
+
+
+/* Remove original list styling */
+
+#TOC ul {
+  list-style: none;
+  border-left: none !important;
+  padding-left: 0;
+}
+
+
+/* Main vertical timeline */
+
+#TOC > ul {
+  position: relative;
+  border-left:
+    1.5px solid var(--timeline-color) !important;
+  margin-left: 8px;
+  padding-left: 0;
+}
+
+
+/* Navigation text */
+
+#TOC .nav-link {
+  position: relative;
+  display: block;
+
+  color: var(--muted-brown) !important;
+  border-left: none !important;
+  background-color: transparent !important;
+
+  padding: 6px 5px 6px 16px;
+  line-height: 1.45;
+  text-decoration: none !important;
+
+  transition: color 0.25s ease;
+}
+
+
+/* Default navigation dots */
+
+#TOC .nav-link::before {
+  content: "";
+  position: absolute;
+
+  left: -1px;
+  top: calc(6px + 0.725em);
+
+  width: 8px;
+  height: 8px;
+
+  background-color: var(--cream);
+  border: 1.5px solid #B8AA98;
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* Active section text */
+
+#TOC .nav-link.active {
+  color: var(--dark-green) !important;
+  font-weight: 700;
+
+  background-color: transparent !important;
+  border-left: none !important;
+}
+
+
+/* Active section dot */
+
+#TOC .nav-link.active::before {
+  background-color: var(--sage);
+  border-color: #536F5A;
+
+  transform:
+    translate(-50%, -50%)
+    scale(1.5);
+
+  box-shadow:
+    0 0 0 4px rgba(126, 155, 133, 0.20);
+}
+
+
+/* Hover animation */
+
+#TOC .nav-link:hover {
+  color: #996638 !important;
+}
+
+#TOC .nav-link:not(.active):hover::before {
+  background-color: var(--caramel);
+  border-color: var(--caramel);
+
+  transform:
+    translate(-50%, -50%)
+    scale(1.25);
+}
+
+
+/* Nested subsection navigation */
+
+#TOC ul ul {
+  padding-left: 16px;
+}
+
+#TOC ul ul .nav-link {
+  font-size: 0.85rem;
+}
+
+#TOC ul ul .nav-link::before {
+  width: 6px;
+  height: 6px;
+}
+
+
+/* ==================================================
+   11. SMOOTH SCROLLING
+   ================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ==================================================
+   12. PDF AND VIDEO EMBEDS
+   ================================================== */
+
+main.content iframe,
+main.content embed,
+main.content object[type="application/pdf"] {
+  max-width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+
+  box-shadow:
+    0 5px 20px rgba(64, 54, 48, 0.09);
+}
+
+
+/* ==================================================
+   13. REDESIGNED CODE BUTTON
+   ================================================== */
+
+#quarto-code-tools-source,
+.code-tools-button {
+  padding: .3em .7em;
+
+  background: #FAF7F1 !important;
+  background-image: none !important;
+
+  border: 1px solid var(--caramel) !important;
+  color: var(--brown) !important;
   border-radius: 1000px;
+
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+
+  box-shadow: none !important;
+
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
+
+
+/* Remove original rainbow gradient */
 
 .code-tools-button::after {
-  content: '';
-  position: absolute;
-  height: 110%;
-  width: 105%;
-  border-radius: 1000px;
-  background-image: linear-gradient(to bottom right, #008cff, #e100ff);
-  z-index: -1;
+  content: none !important;
+  display: none !important;
 }
 
+
+/* Warm pastel hover effect */
+
+#quarto-code-tools-source:hover,
 .code-tools-button:hover {
-  z-index: 0;
-  color: #f0f0f0;
-  box-shadow: 40px 0 100px #008cff85, -40px 0 100px #e100ffbb ;
+  background: var(--light-caramel) !important;
+  color: var(--brown) !important;
+
+  box-shadow:
+    0 3px 12px rgba(204, 155, 105, 0.20)
+    !important;
 }
+
+
+/* Code blocks */
+
+div.sourceCode {
+  border-radius: 10px;
+  border-color: var(--border-color);
+}
+
+pre {
+  border-radius: 10px;
+}
+
+
+/* ==================================================
+   14. LINK STYLING
+   ================================================== */
+
+a:link,
+a:visited {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:active {
+  text-decoration: none;
+}
+
+main.content a {
+  color: #536F5A;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+main.content a:hover {
+  color: #956438;
+}
+
+
+/* ==================================================
+   15. FIGURES AND VISUALIZATIONS
+   ================================================== */
+
+.quarto-figure {
+  margin-top: 28px;
+  margin-bottom: 32px;
+}
+
+.quarto-figure img {
+  border-radius: 10px;
+  max-width: 100%;
+}
+
+figcaption,
+.figure-caption {
+  color: var(--muted-brown);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+
+/* ==================================================
+   16. TABLE DESIGN
+   ================================================== */
+
+main.content table {
+  border-color: var(--border-color);
+}
+
+main.content thead {
+  background-color: var(--light-caramel);
+  color: var(--brown);
+}
+
+main.content th,
+main.content td {
+  border-color: var(--border-color);
+}
+
+main.content tbody tr:hover {
+  background-color:
+    rgba(204, 155, 105, 0.08);
+}
+
+
+/* ==================================================
+   17. EXISTING CALLOUT BOXES
+   ================================================== */
+
+.callout {
+  border-radius: 12px;
+}
+
+.callout-note {
+  border-left-color: var(--blue) !important;
+}
+
+.callout-tip {
+  border-left-color: var(--sage) !important;
+}
+
+.callout-important {
+  border-left-color: var(--pink) !important;
+}
+
+.callout-warning,
+.callout-caution {
+  border-left-color: var(--caramel) !important;
+}
+
+
+/* ==================================================
+   18. TEXT SELECTION
+   ================================================== */
+
+::selection {
+  background-color: var(--light-pink);
+  color: var(--brown);
+}
+
+
+/* ==================================================
+   19. PAGE NAVIGATION
+   ================================================== */
+
+.page-navigation {
+  margin-top: 40px;
+}
+
+.page-navigation a {
+  color: var(--dark-green);
+  border-radius: 10px;
+  transition: color 0.2s ease;
+}
+
+.page-navigation a:hover {
+  color: #956438;
+}
+
+
+/* ==================================================
+   20. BACK TO TOP BUTTON
+   ================================================== */
+
+#quarto-back-to-top {
+  background-color: var(--light-green);
+  color: var(--dark-green);
+  border: 1px solid var(--sage);
+  border-radius: 20px;
+
+  box-shadow:
+    0 3px 10px rgba(64, 54, 48, 0.08);
+}
+
+#quarto-back-to-top:hover {
+  background-color: var(--sage);
+  color: #182D20;
+}
+
+
+/* ==================================================
+   21. FOOTER
+   ================================================== */
+
+.nav-footer {
+  background-color: var(--sidebar-beige);
+  border-top: 1px solid var(--border-color);
+  color: var(--brown);
+}
+
+.nav-footer a {
+  color: var(--dark-green);
+}
+
+
+/* ==================================================
+   22. MOBILE RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 600px) {
+
+  #title-block-header {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  h1.title {
+    font-size: 1.8rem;
+  }
+
+  main.content h2 {
+    font-size: 1.5rem;
+  }
+
+  #title-block-header::before {
+    width: 100px;
+    height: 5px;
+  }
+
+}
+
+
+/* ==================================================
+   23. ACCESSIBILITY
+   ================================================== */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--dark-green);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  #TOC .nav-link,
+  #TOC .nav-link::before,
+  .sidebar-item-container,
+  main.content a,
+  .page-navigation a,
+  .code-tools-button {
+    transition: none;
+  }
+
+}
+
+
+/* ==================================================
+   END OF WEBSITE DESIGN
+   ================================================== */
