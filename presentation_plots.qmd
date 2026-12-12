@@ -37,7 +37,7 @@ theme_names <- function() {
 
 save_plot <- function(p, filename, width = 10, height = 7) {
   ggsave(
-    filename = filename,
+    filename = file.path("figures", filename),
     plot = p,
     width = width,
     height = height,
@@ -55,10 +55,12 @@ Seattle pet registrations are from OpenIntro (2003–2018). National baby names 
 ```{r}
 pets_raw <- openintro::seattlepets
 
-ssa_zip <- "names.zip"
+ssa_zip <- "data/names.zip"
+
 if (!file.exists(ssa_zip)) {
-  stop("Please place names.zip in the same folder as this QMD file.")
+  stop("Cannot find data/names.zip.")
 }
+
 ssa_dir <- tempfile("baby_names_")
 dir.create(ssa_dir)
 years <- 2021:2025
