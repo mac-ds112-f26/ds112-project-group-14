@@ -1,10 +1,275 @@
----
-title: "Report"
----
+# Presentation Slides
 
-Your report goes here.
+<iframe src="presentation.pdf" width="100%" height="600px"></iframe>
 
-```{r}
-# a test code chunk
-```
+[Download Presentation Slides](presentation.pdf)
 
+# Presentation Video
+
+{{< video presentation.mp4 >}}
+
+[Download Presentation Video](presentation.mp4)
+
+
+
+# Introduction
+
+Names are an important part of our everyday lives. When people
+choose names for their pets, they sometimes use names that are
+also popular among babies. For example, names like Luna, Charlie,
+and Oliver could belong to a cat, a dog, or a child.
+
+This made us curious about how similar our naming preferences
+are across these three groups. Do people choose the same names
+for their pets and their children? Are cats or dogs more likely
+to have popular human names?
+
+In this project, we compare pet names from Seattle with baby
+names from across the United States to explore similarities
+and differences in naming patterns.
+
+# Research Questions
+
+Our project focuses on three research questions:
+
+1. What are the most popular names among cats, dogs, and babies?
+2. How similar or different are naming preferences across
+   cats, dogs, and babies?
+3. Are cats or dogs more likely to have names that match
+   popular baby names?
+
+# Data
+
+We used two publicly available datasets for our analysis.
+
+## Seattle Pet Licenses
+
+The Seattle Pets dataset, available through OpenIntro,
+contains 52,519 pet registration records from Seattle
+between 2003 and 2018.
+
+The main variables used in our analysis are:
+
+- `animal_name`: the registered name of the pet.
+- `species`: the species of the registered pet.
+
+We restricted our analysis to cats and dogs and removed
+records with missing or empty names.
+
+## U.S. Baby Names
+
+The baby names dataset comes from the Social Security
+Administration (SSA). It contains information about names
+given to babies born in the United States.
+
+We focused on baby names from 2021 to 2025.
+
+The main variables used in our analysis are:
+
+- `name`: the baby's first name.
+- `sex`: the recorded sex associated with the name.
+- `year`: the year of birth.
+- `n`: the number of births associated with each name.
+
+We combined the number of births across years and sexes
+to calculate the overall popularity of each baby name.
+
+## Data Preparation
+
+Before comparing the datasets, we standardized the formatting
+of names by removing unnecessary spaces and making
+capitalization consistent.
+
+Because the pet and baby datasets differ greatly in size,
+we used percentages rather than raw counts to compare
+name popularity.
+
+For the overlap analysis, we identified the 100 most popular
+distinct names in each group.
+
+# Results
+
+## RQ1: Name Popularity
+
+What are the most popular names among cats, dogs, and babies?
+
+::: {layout-ncol=3}
+
+![Top 10 Cat Names](figures/top10_cat.png){fig-alt="Horizontal bar chart showing the ten most popular cat names in Seattle, with Luna ranked first."}
+
+![Top 10 Dog Names](figures/top10_dog.png){fig-alt="Horizontal bar chart showing the ten most popular dog names in Seattle, with Lucy ranked first."}
+
+![Top 10 Baby Names](figures/top10_baby.png){fig-alt="Horizontal bar chart showing the ten most popular baby names in the United States, with Liam ranked first."}
+
+:::
+
+Luna was the most popular cat name, while Lucy was the most
+popular dog name. Among babies, Liam and Noah were the two
+most popular names.
+
+We observed several similarities between cat and dog names.
+For example, Lucy, Charlie, Bella, Luna, and Max appeared
+in both top 10 lists.
+
+However, popular baby names were generally different from
+popular pet names. Oliver was an interesting exception,
+as it appeared among both the most popular cat names and
+the most popular baby names.
+
+These results suggest that naming preferences are more
+similar between cats and dogs than between pets and babies.
+
+## RQ2: Differences and Overlap
+
+How similar or different are naming preferences across
+cats, dogs, and babies?
+
+### Popular Pet Names and Their Popularity Among Babies
+
+![Comparison of popular pet names and baby names](figures/pet_vs_baby.png){fig-alt="Horizontal bar chart comparing the popularity of selected pet names among cats, dogs, and babies. Names such as Luna and Oliver appear in both pet and baby records." width=100%}
+
+Several popular pet names were also used for babies.
+Names such as Luna, Jack, Lily, and Oliver appeared
+in both datasets.
+
+Oliver and Henry were particularly interesting because
+their popularity among babies was comparable to their
+combined popularity among pets.
+
+This shows that some names commonly associated with pets
+are also popular choices for children.
+
+### Popular Baby Names and Their Popularity Among Pets
+
+![Comparison of popular baby names and pet names](figures/baby_vs_pet.png){fig-alt="Horizontal bar chart comparing the ten most popular baby names with their popularity among Seattle cats and dogs." width=100%}
+
+When we reversed the comparison, we observed a different
+pattern.
+
+Although Liam and Noah were the two most popular baby names,
+they were much less common among pets. Other popular baby
+names, such as Amelia, James, and Elijah, also appeared
+relatively infrequently in the pet dataset.
+
+Oliver was a notable exception because it was relatively
+popular among both babies and pets.
+
+Together, these two comparisons suggest an asymmetric
+naming pattern. Some popular pet names are also popular
+among babies, but most of the most popular baby names
+are relatively uncommon among pets.
+
+### Overlap Among the Top 100 Names
+
+![Venn diagram of the top 100 names among cats, dogs, and babies](figures/name_overlap.png){fig-alt="Three-circle Venn diagram showing the overlap between the top 100 cat, dog, and baby names. Twelve names are shared by all three groups." width=75% fig-align="center"}
+
+To further explore similarities in naming preferences,
+we compared the top 100 distinct names from each group.
+
+According to our overlap analysis:
+
+- 64 names were shared by the cat and dog top 100 lists.
+- 12 names appeared in all three top 100 lists.
+- 82 baby names did not appear in either pet top 100 list.
+
+Cats and dogs shared considerably more popular names
+with each other than with babies.
+
+Although some names were popular across all three groups,
+most popular baby names were not among the most popular
+pet names.
+
+## RQ3: Baby Name Matching
+
+Are cats or dogs more likely to have names that match
+popular baby names?
+
+![Percentage of pet records matching the top 100 baby names](figures/matching_rate.png){fig-alt="Bar chart showing that 6.45 percent of cat records and 7.64 percent of dog records match the top 100 baby names." width=100%}
+
+For this research question, we calculated the percentage
+of cat and dog registration records with names appearing
+in the top 100 baby names.
+
+| Species | Matching Records | Total Records | Matching Rate |
+|:--------|-----------------:|--------------:|--------------:|
+| Cats    | 1,089            | 16,888        | 6.45%         |
+| Dogs    | 2,682            | 35,105        | 7.64%         |
+
+: Pet registration records matching the top 100 baby names.
+
+Among cat registration records, 6.45% matched one of the
+top 100 baby names. Among dog registration records,
+the matching rate was 7.64%.
+
+The matching rate for dogs was 1.19 percentage points
+higher than that for cats.
+
+This suggests that dogs in our dataset were slightly
+more likely than cats to have names that matched popular
+baby names. However, the difference was relatively small.
+
+# Conclusion
+
+Our analysis revealed both similarities and differences
+in naming preferences among cats, dogs, and babies.
+
+First, cats and dogs shared several popular names,
+while the most popular baby names were generally different.
+
+Second, our top 100 analysis showed that cats and dogs
+had substantial overlap in their naming preferences.
+However, only 12 names appeared in all three groups.
+
+We also observed an asymmetric naming pattern. Some popular
+pet names were relatively common among babies, but many
+of the most popular baby names were uncommon among pets.
+
+Finally, dogs were slightly more likely than cats to have
+names that matched the top 100 baby names, with a difference
+of 1.19 percentage points.
+
+Overall, our findings suggest that people share some naming
+preferences when naming pets and children, but the patterns
+are far from identical.
+
+# Limitations
+
+There are several limitations to our analysis.
+
+First, the pet dataset only includes registrations from
+Seattle, while the baby names dataset covers the entire
+United States. Naming preferences may vary across
+geographic regions.
+
+Second, the two datasets cover different time periods.
+The Seattle pet records are from 2003 to 2018, while
+the baby names are from 2021 to 2025. Naming trends may
+have changed over time, which could affect our comparisons.
+
+Third, the Seattle dataset only includes registered pets.
+These records may not represent all cats and dogs, and
+registration records do not necessarily represent unique
+individual animals.
+
+Fourth, our overlap analysis focuses on the top 100 names.
+Names outside these lists may also be shared across the
+three groups but are not captured in this comparison.
+
+Finally, the SSA excludes names with very small numbers
+of recorded births to protect individual privacy.
+Therefore, our calculated baby name percentages are
+based on the births represented in the published data.
+
+Future research could compare pet and baby names from
+the same geographic region and time period. It would also
+be interesting to explore how naming preferences change
+over time.
+
+
+# References
+
+- OpenIntro. Seattle Pet Licenses.
+  <https://www.openintro.org/data/index.php?data=seattlepets>
+
+- Social Security Administration. Popular Baby Names.
+  <https://www.ssa.gov/oact/babynames/limits.html>
