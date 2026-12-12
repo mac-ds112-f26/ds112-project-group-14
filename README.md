@@ -4,6 +4,10 @@ STAT 112 — Introduction to Data Science
 Macalester College | Fall 2026  
 Group 14
 
+## Project Website
+
+[View the Final Project Website](https://mac-ds112-f26.github.io/ds112-project-group-14/)
+
 ## Team Members
 
 - Kristen Wang — Technical Lead
@@ -22,8 +26,8 @@ Our project explores similarities and differences in naming preferences among ca
 
 ## Data Sources
 
-- [Seattle Pet Licenses — OpenIntro](https://www.openintro.org/data/index.php?data=seattlepets)
-- [U.S. Baby Names — Social Security Administration](https://www.ssa.gov/oact/babynames/limits.html)
+- [Seattle Pet Licenses — OpenIntro](https://www.openintro.org/data/index.php?data=seattlepets) (2003–2018)
+- [U.S. Baby Names — Social Security Administration](https://www.ssa.gov/oact/babynames/limits.html) (2021–2025)
 
 ## Software Requirements
 
@@ -45,6 +49,10 @@ Package versions and dependencies are recorded in `renv.lock` to support reprodu
 
 Clone this repository using GitHub Desktop or Git.
 
+```bash
+git clone https://github.com/mac-ds112-f26/ds112-project-group-14.git
+```
+
 ### 2. Open the RStudio Project
 
 Open `project.Rproj` in RStudio.
@@ -61,9 +69,11 @@ This installs the package versions recorded in the project's lockfile.
 
 ### 4. Generate the Visualizations
 
-Open `figures/presentation_plots.qmd` and render the file to reproduce the presentation figures.
+Open `presentation_plots.qmd` in the root directory of the repository.
 
-The resulting figures are saved in the `figures` directory.
+If the required SSA baby name data are not available locally, download the national baby names dataset from the SSA website listed under Data Sources and place it in the location specified in the figure-generation code.
+
+Render `presentation_plots.qmd` to reproduce the presentation figures.
 
 ### 5. Render the Website
 
@@ -72,6 +82,8 @@ Open the RStudio Terminal and run:
 ```bash
 quarto render
 ```
+
+The rendered website is saved in the `docs/` directory.
 
 ### 6. Preview the Website
 
@@ -92,7 +104,9 @@ The expected output is a Quarto website containing:
 - Individual exploratory data analyses
 - Presentation slides
 - An embedded presentation video
-- Project appendices and references
+- Project proposal
+- Milestone 3 case study
+- Conclusions, limitations, and references
 
 ![Preview of the project website](assets/website-preview.png)
 
@@ -103,13 +117,18 @@ The website allows readers to explore our research questions, visualizations, fi
 | File or Directory | Description |
 |---|---|
 | `index.qmd` | Final data story report |
-| `data/` | Project datasets |
-| `figures/` | Visualizations and figure-generation code |
+| `data/` | Project data and supporting files |
+| `figures/` | Project visualizations |
+| `presentation/` | Supporting presentation materials |
+| `presentation_plots.qmd` | Figure-generation code |
+| `presentation.pdf` | Final presentation slides |
+| `presentation.mp4` | Recorded group presentation |
 | `eda/` | Individual exploratory data analyses |
-| `presentation/` | Presentation slides and video |
-| `appx/` | Project appendices |
+| `appx/` | Project proposal and case study |
 | `assets/` | Website assets |
 | `style/` | Website styling |
+| `results/` | Supporting analysis results |
+| `project.Rproj` | RStudio project file |
 | `_quarto.yml` | Quarto website configuration |
 | `renv.lock` | R package dependencies |
 | `README.md` | Project documentation |
@@ -117,9 +136,21 @@ The website allows readers to explore our research questions, visualizations, fi
 ## Key Findings
 
 - Cats and dogs share more popular names with each other than with babies.
+- Cats and dogs share 64 names across their respective top 100 name lists.
 - Twelve names appear in all three top 100 name lists.
-- Dogs have a slightly higher baby-name matching rate than cats: 7.64% compared with 6.45%.
+- Eighty-two of the top 100 baby names do not appear in either pet top 100 name list.
+- Dogs have a slightly higher baby-name matching rate than cats: 7.64% compared with 6.45%, a difference of 1.19 percentage points.
+
+## Limitations
+
+The pet and baby name datasets cover different geographic regions and time periods. Seattle pet registration records may not represent all pets, and registration records do not necessarily represent unique animals.
+
+Our findings describe naming patterns within the available datasets rather than naming preferences across the entire population.
 
 ## Reproducibility
 
 The project uses relative file paths and a managed R environment to support reproducibility. The source code, data, visualizations, and presentation materials are organized within this repository.
+
+The `renv.lock` file records package dependencies, while `presentation_plots.qmd` contains the code used to reproduce the presentation figures.
+
+The final website is published through GitHub Pages.
