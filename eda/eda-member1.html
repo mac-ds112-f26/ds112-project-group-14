@@ -2,20 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.7.32">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Member 1 KW – Pets and Babies: Comparing Popular Names</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -76,14 +70,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4d19aefb48ad38ff2cab56a9aaa2cf90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5fd28e32898afb2497d041a01aebff7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4d19aefb48ad38ff2cab56a9aaa2cf90.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-e71f2d5257321e9d8213a606bc27508d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -127,169 +117,7 @@ cookieconsent.run({
 </script><style>html{ scroll-behavior: smooth; }</style>
 <link rel="stylesheet" href="../style/custom.css">
 </head>
-<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
-    const toggleBodyColorMode = (bsSheetEl) => {
-      const mode = bsSheetEl.getAttribute("data-mode");
-      const bodyEl = window.document.querySelector("body");
-      if (mode === "dark") {
-        bodyEl.classList.add("quarto-dark");
-        bodyEl.classList.remove("quarto-light");
-      } else {
-        bodyEl.classList.add("quarto-light");
-        bodyEl.classList.remove("quarto-dark");
-      }
-    }
-    const toggleBodyColorPrimary = () => {
-      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
-      if (bsSheetEl) {
-        toggleBodyColorMode(bsSheetEl);
-      }
-    }
-    const setColorSchemeToggle = (alternate) => {
-      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-      for (let i=0; i < toggles.length; i++) {
-        const toggle = toggles[i];
-        if (toggle) {
-          if (alternate) {
-            toggle.classList.add("alternate");
-          } else {
-            toggle.classList.remove("alternate");
-          }
-        }
-      }
-    };
-    const toggleColorMode = (alternate) => {
-      // Switch the stylesheets
-      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
-      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-      manageTransitions('#quarto-margin-sidebar .nav-link', false);
-      if (alternate) {
-        // note: dark is layered on light, we don't disable primary!
-        enableStylesheet(alternateStylesheets);
-        for (const sheetNode of alternateStylesheets) {
-          if (sheetNode.id === "quarto-bootstrap") {
-            toggleBodyColorMode(sheetNode);
-          }
-        }
-      } else {
-        disableStylesheet(alternateStylesheets);
-        enableStylesheet(primaryStylesheets)
-        toggleBodyColorPrimary();
-      }
-      manageTransitions('#quarto-margin-sidebar .nav-link', true);
-      // Switch the toggles
-      setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
-      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-        manageTransitions("body", false);
-        window.scrollTo(0, 1);
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-          manageTransitions("body", true);
-        }, 40);
-      }
-    }
-    const disableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        stylesheet.rel = 'disabled-stylesheet';
-      }
-    }
-    const enableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
-          stylesheet.rel = 'stylesheet';
-        }
-      }
-    }
-    const manageTransitions = (selector, allowTransitions) => {
-      const els = window.document.querySelectorAll(selector);
-      for (let i=0; i < els.length; i++) {
-        const el = els[i];
-        if (allowTransitions) {
-          el.classList.remove('notransition');
-        } else {
-          el.classList.add('notransition');
-        }
-      }
-    }
-    const isFileUrl = () => {
-      return window.location.protocol === 'file:';
-    }
-    const hasAlternateSentinel = () => {
-      let styleSentinel = getColorSchemeSentinel();
-      if (styleSentinel !== null) {
-        return styleSentinel === "alternate";
-      } else {
-        return false;
-      }
-    }
-    const setStyleSentinel = (alternate) => {
-      const value = alternate ? "alternate" : "default";
-      if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
-      } else {
-        localAlternateSentinel = value;
-      }
-    }
-    const getColorSchemeSentinel = () => {
-      if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
-        return storageValue != null ? storageValue : localAlternateSentinel;
-      } else {
-        return localAlternateSentinel;
-      }
-    }
-    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-      let newTheme = '';
-      if(authorPrefersDark) {
-        newTheme = isAlternate ? baseTheme : alternateTheme;
-      } else {
-        newTheme = isAlternate ? alternateTheme : baseTheme;
-      }
-      const changeGiscusTheme = () => {
-        // From: https://github.com/giscus/giscus/issues/336
-        const sendMessage = (message) => {
-          const iframe = document.querySelector('iframe.giscus-frame');
-          if (!iframe) return;
-          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-        }
-        sendMessage({
-          setConfig: {
-            theme: newTheme
-          }
-        });
-      }
-      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-      if (isGiscussLoaded) {
-        changeGiscusTheme();
-      }
-    };
-    const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
-      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-    // Dark / light mode switch
-    window.quartoToggleColorScheme = () => {
-      // Read the current dark / light value
-      let toAlternate = !hasAlternateSentinel();
-      toggleColorMode(toAlternate);
-      setStyleSentinel(toAlternate);
-      toggleGiscusIfUsed(toAlternate, darkModeDefault);
-      window.dispatchEvent(new Event('resize'));
-    };
-    // Switch to dark mode if need be
-    if (hasAlternateSentinel()) {
-      toggleColorMode(true);
-    } else {
-      toggleColorMode(false);
-    }
-  </script>
+<body class="nav-sidebar docked quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
@@ -307,11 +135,10 @@ cookieconsent.run({
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="../index.html" class="sidebar-logo-link">
-      <img src="../assets/sidebar-logo.png" alt="Group 14 Project Logo" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="../assets/sidebar-logo.png" alt="Group 14 Project Logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+      <img src="../assets/sidebar-logo.png" alt="Group 14 Project Logo" class="sidebar-logo py-0 d-lg-inline d-none"></a>
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Queenslayyyyy</a> 
         <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
   <i class="bi"></i>
@@ -500,19 +327,6 @@ $ zip_code           &lt;chr&gt; "98108", "98117", "98136", "98117", "98144", "9
 
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    // Ensure there is a toggle, if there isn't float one in the top right
-    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-      const i = window.document.createElement("i");
-      i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
-    }
-    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -562,14 +376,13 @@ $ zip_code           &lt;chr&gt; "98108", "98117", "98136", "98117", "98144", "9
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -603,16 +416,16 @@ $ zip_code           &lt;chr&gt; "98108", "98117", "98136", "98117", "98144", "9
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -977,130 +790,130 @@ $ zip_code           &lt;chr&gt; "98108", "98117", "98136", "98117", "98144", "9
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Member 1 KW"</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="co">---</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a><span class="fu">## Introduction</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>Our project's research question is: How do popular cat and dog names in Seattle compare with U.S. baby names?</span>
-<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>For my individual exploratory data analysis, I focus on the Seattle Pets dataset. I examine data quality, species distribution, and popular naming patterns among cats and dogs. This analysis will provide a foundation for our subsequent comparison with U.S. baby names. </span>
-<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a><span class="fu">## Load Packages and Data</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-label="13"></a><span class="in">```{r}</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-label="14"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb5-17"><a href="#cb5-17" aria-label="15"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-label="16"></a>pets <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
-<span id="cb5-19"><a href="#cb5-19" aria-label="17"></a>  <span class="st">"https://www.openintro.org/data/csv/seattlepets.csv"</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-label="18"></a>)</span>
-<span id="cb5-21"><a href="#cb5-21" aria-label="19"></a><span class="in">```</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-label="20"></a><span class="fu">## Data Overview</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-label="21"></a></span>
-<span id="cb5-24"><a href="#cb5-24" aria-label="22"></a>First, I examine the structure of the dataset to understand its size, variables, and data types.</span>
-<span id="cb5-25"><a href="#cb5-25" aria-label="23"></a></span>
-<span id="cb5-28"><a href="#cb5-28" aria-label="24"></a><span class="in">```{r}</span></span>
-<span id="cb5-29"><a href="#cb5-29" aria-label="25"></a><span class="fu">glimpse</span>(pets)</span>
-<span id="cb5-30"><a href="#cb5-30" aria-label="26"></a></span>
-<span id="cb5-31"><a href="#cb5-31" aria-label="27"></a><span class="fu">dim</span>(pets)</span>
-<span id="cb5-32"><a href="#cb5-32" aria-label="28"></a><span class="in">```</span></span>
-<span id="cb5-33"><a href="#cb5-33" aria-label="29"></a><span class="fu">## Missing Values and Data Cleaning</span></span>
-<span id="cb5-34"><a href="#cb5-34" aria-label="30"></a></span>
-<span id="cb5-35"><a href="#cb5-35" aria-label="31"></a>Before exploring naming patterns, I examine missing values to identify potential data quality issues.</span>
-<span id="cb5-36"><a href="#cb5-36" aria-label="32"></a></span>
-<span id="cb5-39"><a href="#cb5-39" aria-label="33"></a><span class="in">```{r}</span></span>
-<span id="cb5-40"><a href="#cb5-40" aria-label="34"></a>pets <span class="sc">|&gt;</span></span>
-<span id="cb5-41"><a href="#cb5-41" aria-label="35"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.)))) <span class="sc">|&gt;</span></span>
-<span id="cb5-42"><a href="#cb5-42" aria-label="36"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb5-43"><a href="#cb5-43" aria-label="37"></a>    <span class="fu">everything</span>(),</span>
-<span id="cb5-44"><a href="#cb5-44" aria-label="38"></a>    <span class="at">names_to =</span> <span class="st">"variable"</span>,</span>
-<span id="cb5-45"><a href="#cb5-45" aria-label="39"></a>    <span class="at">values_to =</span> <span class="st">"missing_count"</span></span>
-<span id="cb5-46"><a href="#cb5-46" aria-label="40"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-47"><a href="#cb5-47" aria-label="41"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(missing_count))</span>
-<span id="cb5-48"><a href="#cb5-48" aria-label="42"></a><span class="in">```</span></span>
-<span id="cb5-49"><a href="#cb5-49" aria-label="43"></a></span>
-<span id="cb5-50"><a href="#cb5-50" aria-label="44"></a>Since our project focuses on cats and dogs, I retain only these two species and remove records with missing or empty animal names. I also standardize capitalization and whitespace to ensure that names with different formatting are counted consistently.</span>
-<span id="cb5-51"><a href="#cb5-51" aria-label="45"></a></span>
-<span id="cb5-54"><a href="#cb5-54" aria-label="46"></a><span class="in">```{r}</span></span>
-<span id="cb5-55"><a href="#cb5-55" aria-label="47"></a>pets_clean <span class="ot">&lt;-</span> pets <span class="sc">|&gt;</span></span>
-<span id="cb5-56"><a href="#cb5-56" aria-label="48"></a>  <span class="fu">filter</span>(species <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Cat"</span>, <span class="st">"Dog"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb5-57"><a href="#cb5-57" aria-label="49"></a>  <span class="fu">mutate</span>(<span class="at">animal_name =</span> <span class="fu">str_squish</span>(<span class="fu">str_to_lower</span>(animal_name))) <span class="sc">|&gt;</span></span>
-<span id="cb5-58"><a href="#cb5-58" aria-label="50"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(animal_name), animal_name <span class="sc">!=</span> <span class="st">""</span>)</span>
-<span id="cb5-59"><a href="#cb5-59" aria-label="51"></a><span class="in">```</span></span>
-<span id="cb5-60"><a href="#cb5-60" aria-label="52"></a><span class="fu">## Distribution of Pet Species</span></span>
-<span id="cb5-61"><a href="#cb5-61" aria-label="53"></a></span>
-<span id="cb5-62"><a href="#cb5-62" aria-label="54"></a>I first examine the distribution of cats and dogs to understand whether the two groups are equally represented in the dataset.</span>
-<span id="cb5-63"><a href="#cb5-63" aria-label="55"></a></span>
-<span id="cb5-66"><a href="#cb5-66" aria-label="56"></a><span class="in">```{r}</span></span>
-<span id="cb5-67"><a href="#cb5-67" aria-label="57"></a>pets_clean <span class="sc">|&gt;</span></span>
-<span id="cb5-68"><a href="#cb5-68" aria-label="58"></a>  <span class="fu">count</span>(species) <span class="sc">|&gt;</span></span>
-<span id="cb5-69"><a href="#cb5-69" aria-label="59"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span>
-<span id="cb5-70"><a href="#cb5-70" aria-label="60"></a><span class="in">```</span></span>
-<span id="cb5-71"><a href="#cb5-71" aria-label="61"></a></span>
-<span id="cb5-74"><a href="#cb5-74" aria-label="62"></a><span class="in">```{r}</span></span>
-<span id="cb5-75"><a href="#cb5-75" aria-label="63"></a><span class="fu">ggplot</span>(pets_clean, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">fill =</span> species)) <span class="sc">+</span></span>
-<span id="cb5-76"><a href="#cb5-76" aria-label="64"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb5-77"><a href="#cb5-77" aria-label="65"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-78"><a href="#cb5-78" aria-label="66"></a>    <span class="at">title =</span> <span class="st">"Distribution of Pet Species"</span>,</span>
-<span id="cb5-79"><a href="#cb5-79" aria-label="67"></a>    <span class="at">x =</span> <span class="st">"Species"</span>,</span>
-<span id="cb5-80"><a href="#cb5-80" aria-label="68"></a>    <span class="at">y =</span> <span class="st">"Number of Registration Records"</span></span>
-<span id="cb5-81"><a href="#cb5-81" aria-label="69"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-82"><a href="#cb5-82" aria-label="70"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb5-83"><a href="#cb5-83" aria-label="71"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
-<span id="cb5-84"><a href="#cb5-84" aria-label="72"></a><span class="in">```</span></span>
-<span id="cb5-85"><a href="#cb5-85" aria-label="73"></a></span>
-<span id="cb5-86"><a href="#cb5-86" aria-label="74"></a><span class="fu">## Most Popular Pet Names</span></span>
-<span id="cb5-87"><a href="#cb5-87" aria-label="75"></a></span>
-<span id="cb5-88"><a href="#cb5-88" aria-label="76"></a>To explore general naming patterns, I identify the ten most frequently occurring pet names in the dataset.</span>
-<span id="cb5-89"><a href="#cb5-89" aria-label="77"></a></span>
-<span id="cb5-92"><a href="#cb5-92" aria-label="78"></a><span class="in">```{r}</span></span>
-<span id="cb5-93"><a href="#cb5-93" aria-label="79"></a>top_names <span class="ot">&lt;-</span> pets_clean <span class="sc">|&gt;</span></span>
-<span id="cb5-94"><a href="#cb5-94" aria-label="80"></a>  <span class="fu">count</span>(animal_name, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-95"><a href="#cb5-95" aria-label="81"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span>
-<span id="cb5-96"><a href="#cb5-96" aria-label="82"></a></span>
-<span id="cb5-97"><a href="#cb5-97" aria-label="83"></a><span class="fu">ggplot</span>(top_names, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(animal_name, n), <span class="at">y =</span> n)) <span class="sc">+</span></span>
-<span id="cb5-98"><a href="#cb5-98" aria-label="84"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"pink"</span>, <span class="at">color =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
-<span id="cb5-99"><a href="#cb5-99" aria-label="85"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb5-100"><a href="#cb5-100" aria-label="86"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-101"><a href="#cb5-101" aria-label="87"></a>    <span class="at">title =</span> <span class="st">"Top 10 Most Popular Pet Names"</span>,</span>
-<span id="cb5-102"><a href="#cb5-102" aria-label="88"></a>    <span class="at">x =</span> <span class="st">"Pet Name"</span>,</span>
-<span id="cb5-103"><a href="#cb5-103" aria-label="89"></a>    <span class="at">y =</span> <span class="st">"Frequency"</span></span>
-<span id="cb5-104"><a href="#cb5-104" aria-label="90"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-105"><a href="#cb5-105" aria-label="91"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb5-106"><a href="#cb5-106" aria-label="92"></a><span class="in">```</span></span>
-<span id="cb5-107"><a href="#cb5-107" aria-label="93"></a><span class="fu">## Comparison of Cat and Dog Names</span></span>
-<span id="cb5-108"><a href="#cb5-108" aria-label="94"></a></span>
-<span id="cb5-109"><a href="#cb5-109" aria-label="95"></a>To explore whether naming preferences differ between cats and dogs, I examine the ten most popular names within each species. I use proportions instead of raw counts because the two species may have different sample sizes.</span>
-<span id="cb5-110"><a href="#cb5-110" aria-label="96"></a></span>
-<span id="cb5-113"><a href="#cb5-113" aria-label="97"></a><span class="in">```{r}</span></span>
-<span id="cb5-114"><a href="#cb5-114" aria-label="98"></a>pets_clean <span class="sc">|&gt;</span></span>
-<span id="cb5-115"><a href="#cb5-115" aria-label="99"></a>  <span class="fu">count</span>(species, animal_name) <span class="sc">|&gt;</span></span>
-<span id="cb5-116"><a href="#cb5-116" aria-label="100"></a>  <span class="fu">group_by</span>(species) <span class="sc">|&gt;</span></span>
-<span id="cb5-117"><a href="#cb5-117" aria-label="101"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb5-118"><a href="#cb5-118" aria-label="102"></a>  <span class="fu">slice_max</span>(n, <span class="at">n =</span> <span class="dv">10</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-119"><a href="#cb5-119" aria-label="103"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb5-120"><a href="#cb5-120" aria-label="104"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(animal_name, proportion),</span>
-<span id="cb5-121"><a href="#cb5-121" aria-label="105"></a>             <span class="at">y =</span> proportion,</span>
-<span id="cb5-122"><a href="#cb5-122" aria-label="106"></a>             <span class="at">fill =</span> species)) <span class="sc">+</span></span>
-<span id="cb5-123"><a href="#cb5-123" aria-label="107"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb5-124"><a href="#cb5-124" aria-label="108"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb5-125"><a href="#cb5-125" aria-label="109"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> species, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb5-126"><a href="#cb5-126" aria-label="110"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>()) <span class="sc">+</span></span>
-<span id="cb5-127"><a href="#cb5-127" aria-label="111"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-128"><a href="#cb5-128" aria-label="112"></a>    <span class="at">title =</span> <span class="st">"Most Popular Names for Cats and Dogs"</span>,</span>
-<span id="cb5-129"><a href="#cb5-129" aria-label="113"></a>    <span class="at">x =</span> <span class="st">"Pet Name"</span>,</span>
-<span id="cb5-130"><a href="#cb5-130" aria-label="114"></a>    <span class="at">y =</span> <span class="st">"Proportion"</span></span>
-<span id="cb5-131"><a href="#cb5-131" aria-label="115"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-132"><a href="#cb5-132" aria-label="116"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb5-133"><a href="#cb5-133" aria-label="117"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
-<span id="cb5-134"><a href="#cb5-134" aria-label="118"></a><span class="in">```</span></span>
-<span id="cb5-135"><a href="#cb5-135" aria-label="119"></a><span class="fu">## Limitations and Next Steps</span></span>
-<span id="cb5-136"><a href="#cb5-136" aria-label="120"></a></span>
-<span id="cb5-137"><a href="#cb5-137" aria-label="121"></a>The dataset only includes registered pets in Seattle, which may not represent all pets in Seattle or across the United States. Differences in geographic coverage, time periods, and data collection methods should also be considered when comparing pet names with U.S. baby names.</span>
-<span id="cb5-138"><a href="#cb5-138" aria-label="122"></a></span>
-<span id="cb5-139"><a href="#cb5-139" aria-label="123"></a>In the next stage of our project, we will compare popular cat and dog names with U.S. baby names to identify similarities and differences in naming preferences.</span>
-</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2"></a><span class="an">title:</span><span class="co"> "Member 1 KW"</span></span>
+<span id="cb5-3"><a href="#cb5-3"></a><span class="co">---</span></span>
+<span id="cb5-4"><a href="#cb5-4"></a></span>
+<span id="cb5-5"><a href="#cb5-5"></a><span class="fu">## Introduction</span></span>
+<span id="cb5-6"><a href="#cb5-6"></a></span>
+<span id="cb5-7"><a href="#cb5-7"></a>Our project's research question is: How do popular cat and dog names in Seattle compare with U.S. baby names?</span>
+<span id="cb5-8"><a href="#cb5-8"></a></span>
+<span id="cb5-9"><a href="#cb5-9"></a>For my individual exploratory data analysis, I focus on the Seattle Pets dataset. I examine data quality, species distribution, and popular naming patterns among cats and dogs. This analysis will provide a foundation for our subsequent comparison with U.S. baby names. </span>
+<span id="cb5-10"><a href="#cb5-10"></a></span>
+<span id="cb5-11"><a href="#cb5-11"></a><span class="fu">## Load Packages and Data</span></span>
+<span id="cb5-12"><a href="#cb5-12"></a></span>
+<span id="cb5-15"><a href="#cb5-15"></a><span class="in">```{r}</span></span>
+<span id="cb5-16"><a href="#cb5-16"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb5-17"><a href="#cb5-17"></a></span>
+<span id="cb5-18"><a href="#cb5-18"></a>pets <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb5-19"><a href="#cb5-19"></a>  <span class="st">"https://www.openintro.org/data/csv/seattlepets.csv"</span></span>
+<span id="cb5-20"><a href="#cb5-20"></a>)</span>
+<span id="cb5-21"><a href="#cb5-21"></a><span class="in">```</span></span>
+<span id="cb5-22"><a href="#cb5-22"></a><span class="fu">## Data Overview</span></span>
+<span id="cb5-23"><a href="#cb5-23"></a></span>
+<span id="cb5-24"><a href="#cb5-24"></a>First, I examine the structure of the dataset to understand its size, variables, and data types.</span>
+<span id="cb5-25"><a href="#cb5-25"></a></span>
+<span id="cb5-28"><a href="#cb5-28"></a><span class="in">```{r}</span></span>
+<span id="cb5-29"><a href="#cb5-29"></a><span class="fu">glimpse</span>(pets)</span>
+<span id="cb5-30"><a href="#cb5-30"></a></span>
+<span id="cb5-31"><a href="#cb5-31"></a><span class="fu">dim</span>(pets)</span>
+<span id="cb5-32"><a href="#cb5-32"></a><span class="in">```</span></span>
+<span id="cb5-33"><a href="#cb5-33"></a><span class="fu">## Missing Values and Data Cleaning</span></span>
+<span id="cb5-34"><a href="#cb5-34"></a></span>
+<span id="cb5-35"><a href="#cb5-35"></a>Before exploring naming patterns, I examine missing values to identify potential data quality issues.</span>
+<span id="cb5-36"><a href="#cb5-36"></a></span>
+<span id="cb5-39"><a href="#cb5-39"></a><span class="in">```{r}</span></span>
+<span id="cb5-40"><a href="#cb5-40"></a>pets <span class="sc">|&gt;</span></span>
+<span id="cb5-41"><a href="#cb5-41"></a>  <span class="fu">summarize</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(.)))) <span class="sc">|&gt;</span></span>
+<span id="cb5-42"><a href="#cb5-42"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb5-43"><a href="#cb5-43"></a>    <span class="fu">everything</span>(),</span>
+<span id="cb5-44"><a href="#cb5-44"></a>    <span class="at">names_to =</span> <span class="st">"variable"</span>,</span>
+<span id="cb5-45"><a href="#cb5-45"></a>    <span class="at">values_to =</span> <span class="st">"missing_count"</span></span>
+<span id="cb5-46"><a href="#cb5-46"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-47"><a href="#cb5-47"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(missing_count))</span>
+<span id="cb5-48"><a href="#cb5-48"></a><span class="in">```</span></span>
+<span id="cb5-49"><a href="#cb5-49"></a></span>
+<span id="cb5-50"><a href="#cb5-50"></a>Since our project focuses on cats and dogs, I retain only these two species and remove records with missing or empty animal names. I also standardize capitalization and whitespace to ensure that names with different formatting are counted consistently.</span>
+<span id="cb5-51"><a href="#cb5-51"></a></span>
+<span id="cb5-54"><a href="#cb5-54"></a><span class="in">```{r}</span></span>
+<span id="cb5-55"><a href="#cb5-55"></a>pets_clean <span class="ot">&lt;-</span> pets <span class="sc">|&gt;</span></span>
+<span id="cb5-56"><a href="#cb5-56"></a>  <span class="fu">filter</span>(species <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Cat"</span>, <span class="st">"Dog"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb5-57"><a href="#cb5-57"></a>  <span class="fu">mutate</span>(<span class="at">animal_name =</span> <span class="fu">str_squish</span>(<span class="fu">str_to_lower</span>(animal_name))) <span class="sc">|&gt;</span></span>
+<span id="cb5-58"><a href="#cb5-58"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(animal_name), animal_name <span class="sc">!=</span> <span class="st">""</span>)</span>
+<span id="cb5-59"><a href="#cb5-59"></a><span class="in">```</span></span>
+<span id="cb5-60"><a href="#cb5-60"></a><span class="fu">## Distribution of Pet Species</span></span>
+<span id="cb5-61"><a href="#cb5-61"></a></span>
+<span id="cb5-62"><a href="#cb5-62"></a>I first examine the distribution of cats and dogs to understand whether the two groups are equally represented in the dataset.</span>
+<span id="cb5-63"><a href="#cb5-63"></a></span>
+<span id="cb5-66"><a href="#cb5-66"></a><span class="in">```{r}</span></span>
+<span id="cb5-67"><a href="#cb5-67"></a>pets_clean <span class="sc">|&gt;</span></span>
+<span id="cb5-68"><a href="#cb5-68"></a>  <span class="fu">count</span>(species) <span class="sc">|&gt;</span></span>
+<span id="cb5-69"><a href="#cb5-69"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span>
+<span id="cb5-70"><a href="#cb5-70"></a><span class="in">```</span></span>
+<span id="cb5-71"><a href="#cb5-71"></a></span>
+<span id="cb5-74"><a href="#cb5-74"></a><span class="in">```{r}</span></span>
+<span id="cb5-75"><a href="#cb5-75"></a><span class="fu">ggplot</span>(pets_clean, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb5-76"><a href="#cb5-76"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb5-77"><a href="#cb5-77"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-78"><a href="#cb5-78"></a>    <span class="at">title =</span> <span class="st">"Distribution of Pet Species"</span>,</span>
+<span id="cb5-79"><a href="#cb5-79"></a>    <span class="at">x =</span> <span class="st">"Species"</span>,</span>
+<span id="cb5-80"><a href="#cb5-80"></a>    <span class="at">y =</span> <span class="st">"Number of Registration Records"</span></span>
+<span id="cb5-81"><a href="#cb5-81"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-82"><a href="#cb5-82"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb5-83"><a href="#cb5-83"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb5-84"><a href="#cb5-84"></a><span class="in">```</span></span>
+<span id="cb5-85"><a href="#cb5-85"></a></span>
+<span id="cb5-86"><a href="#cb5-86"></a><span class="fu">## Most Popular Pet Names</span></span>
+<span id="cb5-87"><a href="#cb5-87"></a></span>
+<span id="cb5-88"><a href="#cb5-88"></a>To explore general naming patterns, I identify the ten most frequently occurring pet names in the dataset.</span>
+<span id="cb5-89"><a href="#cb5-89"></a></span>
+<span id="cb5-92"><a href="#cb5-92"></a><span class="in">```{r}</span></span>
+<span id="cb5-93"><a href="#cb5-93"></a>top_names <span class="ot">&lt;-</span> pets_clean <span class="sc">|&gt;</span></span>
+<span id="cb5-94"><a href="#cb5-94"></a>  <span class="fu">count</span>(animal_name, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-95"><a href="#cb5-95"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb5-96"><a href="#cb5-96"></a></span>
+<span id="cb5-97"><a href="#cb5-97"></a><span class="fu">ggplot</span>(top_names, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(animal_name, n), <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb5-98"><a href="#cb5-98"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"pink"</span>, <span class="at">color =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
+<span id="cb5-99"><a href="#cb5-99"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb5-100"><a href="#cb5-100"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-101"><a href="#cb5-101"></a>    <span class="at">title =</span> <span class="st">"Top 10 Most Popular Pet Names"</span>,</span>
+<span id="cb5-102"><a href="#cb5-102"></a>    <span class="at">x =</span> <span class="st">"Pet Name"</span>,</span>
+<span id="cb5-103"><a href="#cb5-103"></a>    <span class="at">y =</span> <span class="st">"Frequency"</span></span>
+<span id="cb5-104"><a href="#cb5-104"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-105"><a href="#cb5-105"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb5-106"><a href="#cb5-106"></a><span class="in">```</span></span>
+<span id="cb5-107"><a href="#cb5-107"></a><span class="fu">## Comparison of Cat and Dog Names</span></span>
+<span id="cb5-108"><a href="#cb5-108"></a></span>
+<span id="cb5-109"><a href="#cb5-109"></a>To explore whether naming preferences differ between cats and dogs, I examine the ten most popular names within each species. I use proportions instead of raw counts because the two species may have different sample sizes.</span>
+<span id="cb5-110"><a href="#cb5-110"></a></span>
+<span id="cb5-113"><a href="#cb5-113"></a><span class="in">```{r}</span></span>
+<span id="cb5-114"><a href="#cb5-114"></a>pets_clean <span class="sc">|&gt;</span></span>
+<span id="cb5-115"><a href="#cb5-115"></a>  <span class="fu">count</span>(species, animal_name) <span class="sc">|&gt;</span></span>
+<span id="cb5-116"><a href="#cb5-116"></a>  <span class="fu">group_by</span>(species) <span class="sc">|&gt;</span></span>
+<span id="cb5-117"><a href="#cb5-117"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb5-118"><a href="#cb5-118"></a>  <span class="fu">slice_max</span>(n, <span class="at">n =</span> <span class="dv">10</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-119"><a href="#cb5-119"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb5-120"><a href="#cb5-120"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(animal_name, proportion),</span>
+<span id="cb5-121"><a href="#cb5-121"></a>             <span class="at">y =</span> proportion,</span>
+<span id="cb5-122"><a href="#cb5-122"></a>             <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb5-123"><a href="#cb5-123"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb5-124"><a href="#cb5-124"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb5-125"><a href="#cb5-125"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> species, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb5-126"><a href="#cb5-126"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>()) <span class="sc">+</span></span>
+<span id="cb5-127"><a href="#cb5-127"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-128"><a href="#cb5-128"></a>    <span class="at">title =</span> <span class="st">"Most Popular Names for Cats and Dogs"</span>,</span>
+<span id="cb5-129"><a href="#cb5-129"></a>    <span class="at">x =</span> <span class="st">"Pet Name"</span>,</span>
+<span id="cb5-130"><a href="#cb5-130"></a>    <span class="at">y =</span> <span class="st">"Proportion"</span></span>
+<span id="cb5-131"><a href="#cb5-131"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-132"><a href="#cb5-132"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb5-133"><a href="#cb5-133"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb5-134"><a href="#cb5-134"></a><span class="in">```</span></span>
+<span id="cb5-135"><a href="#cb5-135"></a><span class="fu">## Limitations and Next Steps</span></span>
+<span id="cb5-136"><a href="#cb5-136"></a></span>
+<span id="cb5-137"><a href="#cb5-137"></a>The dataset only includes registered pets in Seattle, which may not represent all pets in Seattle or across the United States. Differences in geographic coverage, time periods, and data collection methods should also be considered when comparing pet names with U.S. baby names.</span>
+<span id="cb5-138"><a href="#cb5-138"></a></span>
+<span id="cb5-139"><a href="#cb5-139"></a>In the next stage of our project, we will compare popular cat and dog names with U.S. baby names to identify similarities and differences in naming preferences.</span>
+</code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
