@@ -10,6 +10,7 @@
 
 [Download Presentation Video](presentation.mp4)
 
+
 # Introduction
 
 Names are an important part of our everyday lives. When people
@@ -93,11 +94,11 @@ What are the most popular names among cats, dogs, and babies?
 
 ::: {layout-ncol=3}
 
-![Top 10 Cat Names](presentation/top10_cat.png){fig-alt="Horizontal bar chart showing the ten most popular cat names in Seattle, with Luna ranked first."}
+![Top 10 Cat Names](figures/top10_cat.png){fig-alt="Horizontal bar chart showing the ten most popular cat names in Seattle, with Luna ranked first."}
 
-![Top 10 Dog Names](presentation/top10_dog.png){fig-alt="Horizontal bar chart showing the ten most popular dog names in Seattle, with Lucy ranked first."}
+![Top 10 Dog Names](figures/top10_dog.png){fig-alt="Horizontal bar chart showing the ten most popular dog names in Seattle, with Lucy ranked first."}
 
-![Top 10 Baby Names](presentation/top10_baby.png){fig-alt="Horizontal bar chart showing the ten most popular baby names in the United States, with Liam ranked first."}
+![Top 10 Baby Names](figures/top10_baby.png){fig-alt="Horizontal bar chart showing the ten most popular baby names in the United States, with Liam ranked first."}
 
 :::
 
@@ -124,7 +125,7 @@ cats, dogs, and babies?
 
 ### Popular Pet Names and Their Popularity Among Babies
 
-![Comparison of popular pet names and baby names](presentation/pet_vs_baby.png){fig-alt="Horizontal bar chart comparing the popularity of selected pet names among cats, dogs, and babies. Names such as Luna and Oliver appear in both pet and baby records." width=100%}
+![Comparison of popular pet names and baby names](figures/pet_vs_baby.png){fig-alt="Horizontal bar chart comparing the popularity of selected pet names among cats, dogs, and babies. Names such as Luna and Oliver appear in both pet and baby records." width=100%}
 
 Several popular pet names were also used for babies.
 Names such as Luna, Jack, Lily, and Oliver appeared
@@ -139,7 +140,7 @@ are also popular choices for children.
 
 ### Popular Baby Names and Their Popularity Among Pets
 
-![Comparison of popular baby names and pet names](presentation/baby_vs_pet.png){fig-alt="Horizontal bar chart comparing the ten most popular baby names with their popularity among Seattle cats and dogs." width=100%}
+![Comparison of popular baby names and pet names](figures/baby_vs_pet.png){fig-alt="Horizontal bar chart comparing the ten most popular baby names with their popularity among Seattle cats and dogs." width=100%}
 
 When we reversed the comparison, we observed a different
 pattern.
@@ -159,7 +160,7 @@ are relatively uncommon among pets.
 
 ### Overlap Among the Top 100 Names
 
-![Venn diagram of the top 100 names among cats, dogs, and babies](presentation/name_overlap.png){fig-alt="Three-circle Venn diagram showing the overlap between the top 100 cat, dog, and baby names. Twelve names are shared by all three groups." width=75% fig-align="center"}
+![Venn diagram of the top 100 names among cats, dogs, and babies](figures/name_overlap.png){fig-alt="Three-circle Venn diagram showing the overlap between the top 100 cat, dog, and baby names. Twelve names are shared by all three groups." width=75% fig-align="center"}
 
 To further explore similarities in naming preferences,
 we compared the top 100 distinct names from each group.
@@ -182,7 +183,7 @@ pet names.
 Are cats or dogs more likely to have names that match
 popular baby names?
 
-![Percentage of pet records matching the top 100 baby names](presentation/matching_rate.png){fig-alt="Bar chart showing that 6.45 percent of cat records and 7.64 percent of dog records match the top 100 baby names." width=100%}
+![Percentage of pet records matching the top 100 baby names](figures/matching_rate.png){fig-alt="Bar chart showing that 6.45 percent of cat records and 7.64 percent of dog records match the top 100 baby names." width=100%}
 
 For this research question, we calculated the percentage
 of cat and dog registration records with names appearing
