@@ -8,6 +8,8 @@ Group 14
 
 [View the Final Project Website](https://mac-ds112-f26.github.io/ds112-project-group-14/)
 
+The published website can be viewed directly without installing software or running any code.
+
 ## Team Members
 
 - Kristen Wang — Technical Lead
@@ -67,13 +69,15 @@ renv::restore()
 
 This installs the package versions recorded in the project's lockfile.
 
-### 4. Generate the Visualizations
+### 4. Optional: Reproduce the Visualizations
 
-Open `presentation_plots.qmd` in the root directory of the repository.
+The presentation figures have already been generated and are included in the repository.
 
-If the required SSA baby name data are not available locally, download the national baby names dataset from the SSA website listed under Data Sources and place it in the location specified in the figure-generation code.
+To reproduce these figures, open and render `presentation_plots.qmd` in the root directory.
 
-Render `presentation_plots.qmd` to reproduce the presentation figures.
+If needed, download `names.zip` from the SSA website listed under Data Sources and place it in the same directory as `presentation_plots.qmd`.
+
+This step is optional when viewing the existing visualizations.
 
 ### 5. Render the Website
 
@@ -87,7 +91,7 @@ The rendered website is saved in the `docs/` directory.
 
 ### 6. Preview the Website
 
-Run the following command in the Terminal:
+Run the following command in the RStudio Terminal:
 
 ```bash
 quarto preview
@@ -128,6 +132,7 @@ The website allows readers to explore our research questions, visualizations, fi
 | `assets/` | Website assets |
 | `style/` | Website styling |
 | `results/` | Supporting analysis results |
+| `docs/` | Rendered website files |
 | `project.Rproj` | RStudio project file |
 | `_quarto.yml` | Quarto website configuration |
 | `renv.lock` | R package dependencies |
@@ -149,8 +154,10 @@ Our findings describe naming patterns within the available datasets rather than 
 
 ## Reproducibility
 
-The project uses relative file paths and a managed R environment to support reproducibility. The source code, data, visualizations, and presentation materials are organized within this repository.
+The project uses relative file paths and a managed R environment to support reproducibility.
 
 The `renv.lock` file records package dependencies, while `presentation_plots.qmd` contains the code used to reproduce the presentation figures.
+
+The generated visualizations and presentation materials are included in the repository for convenient access.
 
 The final website is published through GitHub Pages.
