@@ -1,5 +1,5 @@
 ---
-title: "Milestone 3: Case Study"
+title: "Case Study"
 subtitle: "How News Media Covers Trump & Clinton"
 format: html
 ---
