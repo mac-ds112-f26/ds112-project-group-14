@@ -279,17 +279,11 @@ main.content h1:not(.title),
 main.content h2 {
   color: var(--brown);
   font-weight: 700;
+  border-bottom: 2px solid var(--caramel);
+
   padding-bottom: 12px;
   margin-top: 42px;
   margin-bottom: 24px;
-}
-
-main.content h1:not(.title) {
-  border-bottom: 2px solid var(--caramel);
-}
-
-main.content h2 {
-  border-bottom: none;
 }
 
 main.content h3 {
