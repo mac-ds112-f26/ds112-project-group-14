@@ -238,7 +238,7 @@ cookieconsent.run({
         <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">Table of contents</h2>
    
-  <ul>
+  <ul class="collapse">
   <li><a href="#presentation-slides" id="toc-presentation-slides" class="nav-link active" data-scroll-target="#presentation-slides">Presentation Slides</a></li>
   <li><a href="#presentation-video" id="toc-presentation-video" class="nav-link" data-scroll-target="#presentation-video">Presentation Video</a></li>
   <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
@@ -252,12 +252,7 @@ cookieconsent.run({
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
   <ul class="collapse">
   <li><a href="#rq1-name-popularity" id="toc-rq1-name-popularity" class="nav-link" data-scroll-target="#rq1-name-popularity">RQ1: Name Popularity</a></li>
-  <li><a href="#rq2-differences-and-overlap" id="toc-rq2-differences-and-overlap" class="nav-link" data-scroll-target="#rq2-differences-and-overlap">RQ2: Differences and Overlap</a>
-  <ul class="collapse">
-  <li><a href="#popular-pet-names-and-their-popularity-among-babies" id="toc-popular-pet-names-and-their-popularity-among-babies" class="nav-link" data-scroll-target="#popular-pet-names-and-their-popularity-among-babies">Popular Pet Names and Their Popularity Among Babies</a></li>
-  <li><a href="#popular-baby-names-and-their-popularity-among-pets" id="toc-popular-baby-names-and-their-popularity-among-pets" class="nav-link" data-scroll-target="#popular-baby-names-and-their-popularity-among-pets">Popular Baby Names and Their Popularity Among Pets</a></li>
-  <li><a href="#overlap-among-the-top-100-names" id="toc-overlap-among-the-top-100-names" class="nav-link" data-scroll-target="#overlap-among-the-top-100-names">Overlap Among the Top 100 Names</a></li>
-  </ul></li>
+  <li><a href="#rq2-differences-and-overlap" id="toc-rq2-differences-and-overlap" class="nav-link" data-scroll-target="#rq2-differences-and-overlap">RQ2: Differences and Overlap</a></li>
   <li><a href="#rq3-baby-name-matching" id="toc-rq3-baby-name-matching" class="nav-link" data-scroll-target="#rq3-baby-name-matching">RQ3: Baby Name Matching</a></li>
   </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
@@ -290,7 +285,7 @@ cookieconsent.run({
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Saturday, December 12, 2026</p>
+      <p class="date">Monday, December 14, 2026</p>
     </div>
   </div>
   
@@ -402,8 +397,7 @@ cookieconsent.run({
 <section id="rq2-differences-and-overlap" class="level2">
 <h2 class="anchored" data-anchor-id="rq2-differences-and-overlap">RQ2: Differences and Overlap</h2>
 <p>How similar or different are naming preferences across cats, dogs, and babies?</p>
-<section id="popular-pet-names-and-their-popularity-among-babies" class="level3">
-<h3 class="anchored" data-anchor-id="popular-pet-names-and-their-popularity-among-babies">Popular Pet Names and Their Popularity Among Babies</h3>
+<p><strong>Popular Pet Names and Their Popularity Among Babies</strong></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/pet_vs_baby.png" class="img-fluid figure-img" style="width:100.0%" alt="Horizontal bar chart comparing the popularity of selected pet names among cats, dogs, and babies. Names such as Luna and Oliver appear in both pet and baby records."></p>
@@ -413,9 +407,7 @@ cookieconsent.run({
 <p>Several popular pet names were also used for babies. Names such as Luna, Jack, Lily, and Oliver appeared in both datasets.</p>
 <p>Oliver and Henry were particularly interesting because their popularity among babies was comparable to their combined popularity among pets.</p>
 <p>This shows that some names commonly associated with pets are also popular choices for children.</p>
-</section>
-<section id="popular-baby-names-and-their-popularity-among-pets" class="level3">
-<h3 class="anchored" data-anchor-id="popular-baby-names-and-their-popularity-among-pets">Popular Baby Names and Their Popularity Among Pets</h3>
+<p><strong>Popular Baby Names and Their Popularity Among Pets</strong></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/baby_vs_pet.png" class="img-fluid figure-img" style="width:100.0%" alt="Horizontal bar chart comparing the ten most popular baby names with their popularity among Seattle cats and dogs."></p>
@@ -426,9 +418,7 @@ cookieconsent.run({
 <p>Although Liam and Noah were the two most popular baby names, they were much less common among pets. Other popular baby names, such as Amelia, James, and Elijah, also appeared relatively infrequently in the pet dataset.</p>
 <p>Oliver was a notable exception because it was relatively popular among both babies and pets.</p>
 <p>Together, these two comparisons suggest an asymmetric naming pattern. Some popular pet names are also popular among babies, but most of the most popular baby names are relatively uncommon among pets.</p>
-</section>
-<section id="overlap-among-the-top-100-names" class="level3">
-<h3 class="anchored" data-anchor-id="overlap-among-the-top-100-names">Overlap Among the Top 100 Names</h3>
+<p><strong>Overlap Among the Top 100 Names</strong></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/name_overlap.png" class="img-fluid figure-img" style="width:75.0%" alt="Three-circle Venn diagram showing the overlap between the top 100 cat, dog, and baby names. Twelve names are shared by all three groups."></p>
@@ -444,7 +434,6 @@ cookieconsent.run({
 </ul>
 <p>Cats and dogs shared considerably more popular names with each other than with babies.</p>
 <p>Although some names were popular across all three groups, most popular baby names were not among the most popular pet names.</p>
-</section>
 </section>
 <section id="rq3-baby-name-matching" class="level2">
 <h2 class="anchored" data-anchor-id="rq3-baby-name-matching">RQ3: Baby Name Matching</h2>
@@ -1111,7 +1100,7 @@ cookieconsent.run({
 <span id="cb1-127"><a href="#cb1-127"></a>How similar or different are naming preferences across</span>
 <span id="cb1-128"><a href="#cb1-128"></a>cats, dogs, and babies?</span>
 <span id="cb1-129"><a href="#cb1-129"></a></span>
-<span id="cb1-130"><a href="#cb1-130"></a><span class="fu">### Popular Pet Names and Their Popularity Among Babies</span></span>
+<span id="cb1-130"><a href="#cb1-130"></a>**Popular Pet Names and Their Popularity Among Babies**</span>
 <span id="cb1-131"><a href="#cb1-131"></a></span>
 <span id="cb1-132"><a href="#cb1-132"></a><span class="al">![Comparison of popular pet names and baby names](figures/pet_vs_baby.png)</span>{fig-alt="Horizontal bar chart comparing the popularity of selected pet names among cats, dogs, and babies. Names such as Luna and Oliver appear in both pet and baby records." width=100%}</span>
 <span id="cb1-133"><a href="#cb1-133"></a></span>
@@ -1126,7 +1115,7 @@ cookieconsent.run({
 <span id="cb1-142"><a href="#cb1-142"></a>This shows that some names commonly associated with pets</span>
 <span id="cb1-143"><a href="#cb1-143"></a>are also popular choices for children.</span>
 <span id="cb1-144"><a href="#cb1-144"></a></span>
-<span id="cb1-145"><a href="#cb1-145"></a><span class="fu">### Popular Baby Names and Their Popularity Among Pets</span></span>
+<span id="cb1-145"><a href="#cb1-145"></a>**Popular Baby Names and Their Popularity Among Pets**</span>
 <span id="cb1-146"><a href="#cb1-146"></a></span>
 <span id="cb1-147"><a href="#cb1-147"></a><span class="al">![Comparison of popular baby names and pet names](figures/baby_vs_pet.png)</span>{fig-alt="Horizontal bar chart comparing the ten most popular baby names with their popularity among Seattle cats and dogs." width=100%}</span>
 <span id="cb1-148"><a href="#cb1-148"></a></span>
@@ -1146,7 +1135,7 @@ cookieconsent.run({
 <span id="cb1-162"><a href="#cb1-162"></a>among babies, but most of the most popular baby names</span>
 <span id="cb1-163"><a href="#cb1-163"></a>are relatively uncommon among pets.</span>
 <span id="cb1-164"><a href="#cb1-164"></a></span>
-<span id="cb1-165"><a href="#cb1-165"></a><span class="fu">### Overlap Among the Top 100 Names</span></span>
+<span id="cb1-165"><a href="#cb1-165"></a>**Overlap Among the Top 100 Names**</span>
 <span id="cb1-166"><a href="#cb1-166"></a></span>
 <span id="cb1-167"><a href="#cb1-167"></a><span class="al">![Venn diagram of the top 100 names among cats, dogs, and babies](figures/name_overlap.png)</span>{fig-alt="Three-circle Venn diagram showing the overlap between the top 100 cat, dog, and baby names. Twelve names are shared by all three groups." width=75% fig-align="center"}</span>
 <span id="cb1-168"><a href="#cb1-168"></a></span>
