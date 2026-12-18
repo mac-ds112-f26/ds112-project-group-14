@@ -4,6 +4,7 @@ project:
   output-dir: docs
   resources:
     - "logo.png"
+    - "style/custom.css"
     - "presentation.pdf"
     - "presentation.mp4"
     - "presentation/*.pdf"
@@ -50,10 +51,13 @@ book:
 
 format:
   html:
-    theme: flatly
+    theme:
+      light: flatly
+      dark: darkly
     search: true
     toc: true
     toc-depth: 3
+    toc-expand: 3
     link-external-newwindow: true
     css: style/custom.css
     fontsize: 1em
@@ -63,12 +67,11 @@ format:
     code-link: true
     code-line-numbers: true
     code-block-bg: true
-    code-block-border-left: "#CC9B69"
+    code-block-border-left: "#1482FA"
     code-tools: true
     page-layout: full
     code-fold: true
     number-sections: false
-    toc-expand: true
 
 execute:
   echo: false
