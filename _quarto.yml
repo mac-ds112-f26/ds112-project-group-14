@@ -1,7 +1,11 @@
+
 project:
   type: book
   output-dir: docs
   resources:
+    - "logo.png"
+    - "presentation.pdf"
+    - "presentation.mp4"
     - "presentation/*.pdf"
     - "presentation/*.mp4"
     - "presentation/*.png"
@@ -23,8 +27,8 @@ book:
 
   sidebar:
     title: "Queenslayyyyy"
-    logo: assets/sidebar-logo.png
-    logo-alt: "Group 14 Project Logo"
+    logo: logo.png
+    logo-alt: "Cute paw prints and heart logo"
     collapse-level: 2
     style: docked
     pinned: true
@@ -40,7 +44,8 @@ book:
         - eda/eda-member3.qmd
 
   appendices:
-    - appx/proposal.qmd
+    - href: appx/proposal.qmd
+      text: "Proposal"
     - appx/case-study.qmd
 
 format:
