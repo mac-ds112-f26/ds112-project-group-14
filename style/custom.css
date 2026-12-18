@@ -752,7 +752,15 @@ button:focus-visible {
   }
 
 }
-
+/* Keep all table of contents levels expanded */
+#TOC ul,
+#TOC ul.collapse,
+#TOC ul.collapse:not(.show) {
+  display: block !important;
+  height: auto !important;
+  visibility: visible !important;
+  overflow: visible !important;
+}
 
 /* ==================================================
    END OF WEBSITE DESIGN
